@@ -1,0 +1,94 @@
+---
+interface Step {
+	title: string;
+	description: string;
+}
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	intro?: string;
+	steps: Step[];
+}
+
+const { eyebrow, title, intro, steps } = Astro.props;
+const wide = steps.length > 4;
+---
+
+<section class:list={['process', wide && 'wide']} aria-labelledby="process-title">
+	<div class="site-container">
+		<p class="eyebrow">{eyebrow}</p>
+		<h2 id="process-title">{title}</h2>
+		{intro && <p class="intro">{intro}</p>}
+		<ol>
+			{
+				steps.map((step, index) => (
+					<li>
+						<span class="num">{String(index + 1).padStart(2, '0')}</span>
+						<h3>{step.title}</h3>
+						<p>{step.description}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.process {
+		padding-block: var(--space-16);
+	}
+
+	.process h2 {
+		margin: 0 0 var(--space-6);
+		max-width: 28ch;
+	}
+
+	.intro {
+		margin: 0 0 var(--space-10);
+		color: var(--color-text);
+		max-width: 52rem;
+	}
+
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	li {
+		padding: var(--space-6);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+	}
+
+	.num {
+		display: block;
+		margin-bottom: var(--space-3);
+		font-weight: 700;
+		font-size: var(--text-xl);
+		color: var(--color-primary);
+	}
+
+	h3 {
+		margin: 0 0 var(--space-3);
+		font-size: var(--text-lg);
+	}
+
+	li p {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	@media (min-width: 64rem) {
+		ol {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		.wide ol {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

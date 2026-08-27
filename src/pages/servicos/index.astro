@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PillarCard from '../../components/PillarCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { sortServicesByMenu } from '../../lib/service-order';
+import metodologiaTrafego from '../../assets/home/metodologia-trafego.png';
+import metodologiaRedes from '../../assets/home/metodologia-redes.png';
+import metodologiaWebsite from '../../assets/home/metodologia-website.png';
+import metodologiaIa from '../../assets/home/metodologia-ia.png';
+import metodologiaSeo from '../../assets/home/metodologia-seo.png';
+import metodologiaCursos from '../../assets/home/metodologia-cursos.png';
+import imacBenef from '../../assets/home/imac-benef.png';
+
+const services = sortServicesByMenu(await getCollection('services'));
+
+const images = {
+	'gestao-de-trafego': metodologiaTrafego,
+	'gestao-de-redes-sociais': metodologiaRedes,
+	'desenvolvimento-de-website-e-pagina-de-vendas': metodologiaWebsite,
+	'seo-search-engine-optimization': metodologiaSeo,
+	'sistemas-com-inteligencia-artificial-para-marketing-digital': metodologiaIa,
+	'automacao-de-marketing-digital': imacBenef,
+	'lancamento-de-cursos-on-line': metodologiaCursos,
+};
+---
+
+<Layout
+	title="Serviços de Marketing Digital | Guerova"
+	description="Conheça os serviços da Guerova: gestão de tráfego, redes sociais, websites, SEO, inteligência artificial, vendarketing e lançamento de cursos."
+	canonicalPath="/servicos/"
+>
+	<section class="listing">
+		<div class="site-container">
+			<p class="eyebrow">O que fazemos</p>
+			<h1>Serviços de Marketing Digital</h1>
+			<p class="lead">
+				Estratégia, dados e IA para impulsionar resultados reais e gerar crescimento sustentável para empresas
+				utilizando Marketing Digital.
+			</p>
+			<div class="grid">
+				{
+					services.map((service) => (
+						<PillarCard
+							image={images[service.data.slug as keyof typeof images]}
+							title={service.data.title}
+							description={service.data.heroSubtitle}
+							href={`/servicos/${service.data.slug}/`}
+							linkLabel="Saiba Mais"
+						/>
+					))
+				}
+			</div>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.listing {
+		padding-block: var(--space-16);
+	}
+
+	h1 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.lead {
+		margin: 0;
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.grid {
+		display: grid;
+		gap: var(--space-6);
+		margin-top: var(--space-10);
+	}
+
+	@media (min-width: 64rem) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

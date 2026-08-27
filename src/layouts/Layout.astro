@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import outfitLatin600 from '@fontsource/outfit/files/outfit-latin-600-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SeoMeta from '../components/SeoMeta.astro';
+import WhatsAppCta from '../components/WhatsAppCta.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	ogImage?: string;
+	canonicalPath: string;
+	standalone?: boolean;
+}
+
+const { title, description, ogImage, canonicalPath, standalone = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#0A0118" />
+		<link
+			rel="preload"
+			href={interLatin400}
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
+			href={outfitLatin600}
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<SeoMeta title={title} description={description} ogImage={ogImage} canonicalPath={canonicalPath} />
+	</head>
+	<body class:list={[standalone && 'layout-standalone']}>
+		<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+		{!standalone && <Header />}
+		<main id="conteudo">
+			<slot />
+		</main>
+		{!standalone && <Footer />}
+		{
+			!standalone && (
+				<div class="whatsapp-fixed">
+					<WhatsAppCta label="Fale conosco" variant="whatsapp-pill" iconOnly />
+				</div>
+			)
+		}
+	</body>
+</html>
+
+<style>
+	.whatsapp-fixed {
+		position: fixed;
+		right: var(--whatsapp-offset);
+		bottom: var(--whatsapp-offset);
+		z-index: 40; /* abaixo do header/menu (50) e do skip-link (100) */
+		display: flex;
+		width: max-content;
+		height: max-content;
+		pointer-events: none;
+	}
+
+	.whatsapp-fixed :global(a) {
+		pointer-events: auto;
+		width: var(--whatsapp-fab-size);
+		height: var(--whatsapp-fab-size);
+		padding: 0;
+		border-radius: 30px;
+		justify-content: center;
+		gap: 0;
+		flex-shrink: 0;
+	}
+
+	.whatsapp-fixed :global(svg) {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+</style>

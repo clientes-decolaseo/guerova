@@ -1,0 +1,203 @@
+---
+import navigation from '../data/navigation.json';
+import site from '../data/site.json';
+import SocialLinks from './SocialLinks.astro';
+import WhatsAppCta from './WhatsAppCta.astro';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+	<div class="site-container footer-grid">
+		<section class="footer-brand" aria-labelledby="footer-brand-title">
+			<h2 id="footer-brand-title" class="sr-only">Guerova Marketing Digital</h2>
+			<Logo variant="footer" />
+			<p>{site.tagline}</p>
+			<SocialLinks />
+			<div class="footer-ctas">
+				<WhatsAppCta label="Fale Conosco!" variant="whatsapp-pill" />
+				<Button variant="career" href="/trabalhe-na-guerova/">
+					Trabalhe na Guerova
+				</Button>
+			</div>
+		</section>
+
+		<nav aria-labelledby="footer-menu-title">
+			<h2 id="footer-menu-title">Menu</h2>
+			<ul>
+				{
+					navigation.footerServices.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<section aria-labelledby="footer-contact-title">
+			<h2 id="footer-contact-title">Contatos</h2>
+			<address>
+				<p>{site.address}</p>
+				<p>
+					Telefone:
+					<a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>
+				</p>
+				<p>Atendimento: {site.hours}</p>
+			</address>
+		</section>
+
+		<section class="seal" aria-labelledby="footer-seal-title">
+			<h2 id="footer-seal-title" class="sr-only">Segurança</h2>
+			<div class="seal-badge">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="28"
+					height="28"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					aria-hidden="true"
+				>
+					<path d="M12 3 5 6v6c0 4.5 3.1 8.4 7 9 3.9-.6 7-4.5 7-9V6l-7-3Z"></path>
+					<path d="m9 12 2 2 4-4"></path>
+				</svg>
+				<p>Site 100% Seguro</p>
+			</div>
+		</section>
+	</div>
+
+	<div class="site-container cities">
+		<p>
+			<strong>Cidades atendidas:</strong>
+			{site.cities.join(', ')}
+		</p>
+	</div>
+
+	<div class="legal-bar">
+		<div class="site-container legal">
+			<p>
+				Copyright© {year} Guerova Marketing Digital, All rights reserved. CNPJ: {site.cnpj}.
+				<a href="/politica-de-privacidade/">Política de Privacidade</a>
+			</p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		background: var(--color-bg);
+		color: var(--color-text);
+		padding: var(--space-16) 0 0;
+		margin-top: var(--space-16);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.footer-grid {
+		display: grid;
+		gap: var(--space-10);
+	}
+
+	.footer-brand p {
+		margin: var(--space-4) 0 var(--space-6);
+		max-width: 28ch;
+		color: var(--color-text);
+	}
+
+	.footer-ctas {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		margin-top: var(--space-6);
+	}
+
+	.site-footer .footer-ctas :global(a),
+	.site-footer .footer-ctas :global(a:hover) {
+		color: #ffffff;
+	}
+
+	.site-footer h2:not(.sr-only) {
+		margin: 0 0 var(--space-4);
+		font-size: var(--text-sm);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-heading);
+	}
+
+	.site-footer nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.site-footer a:not(.logo) {
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.site-footer a:not(.logo):hover {
+		color: var(--color-primary);
+	}
+
+	address {
+		font-style: normal;
+		display: grid;
+		gap: var(--space-3);
+		color: var(--color-text);
+	}
+
+	address p {
+		margin: 0;
+	}
+
+	.seal-badge {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		border-radius: var(--radius-md);
+		border: 1px solid var(--color-border);
+		color: var(--color-heading);
+		font-family: var(--font-heading);
+		font-weight: 600;
+	}
+
+	.seal-badge p {
+		margin: 0;
+	}
+
+	.cities {
+		margin-top: var(--space-10);
+		padding: var(--space-6) 0 var(--space-8);
+		border-top: 1px solid var(--color-border);
+		font-size: var(--text-sm);
+		color: var(--color-text);
+	}
+
+	.legal-bar {
+		background: var(--color-footer-bar);
+		padding-block: var(--space-5);
+	}
+
+	.legal {
+		font-size: var(--text-sm);
+		color: var(--color-text);
+	}
+
+	.legal p {
+		margin: 0;
+	}
+
+	@media (min-width: 64rem) {
+		.footer-grid {
+			grid-template-columns: 1.4fr 1fr 1.2fr 0.9fr;
+			gap: var(--space-8);
+		}
+	}
+</style>

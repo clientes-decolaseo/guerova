@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { formatPostDate } from '../lib/blog';
+
+interface Props {
+	title: string;
+	description: string;
+	pubDate: Date;
+	category: string;
+	href: string;
+	heroImage?: ImageMetadata;
+}
+
+const { title, description, pubDate, category, href, heroImage } = Astro.props;
+---
+
+<article class="card">
+	{
+		heroImage && (
+			<a href={href} tabindex="-1" aria-hidden="true">
+				<Image
+					src={heroImage}
+					alt=""
+					width={heroImage.width}
+					height={heroImage.height}
+					format="webp"
+					quality="mid"
+					loading="lazy"
+					sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw"
+				/>
+			</a>
+		)
+	}
+	<p class="meta">
+		<span>{category}</span>
+		<time datetime={pubDate.toISOString()}>{formatPostDate(pubDate)}</time>
+	</p>
+	<h2>
+		<a href={href}>{title}</a>
+	</h2>
+	<p class="excerpt">{description}</p>
+	<a class="more" href={href} aria-label={`Ler artigo: ${title}`}>Ler artigo</a>
+</article>
+
+<style>
+	.card {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		height: 100%;
+	}
+
+	.card :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-md);
+	}
+
+	.meta {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		font-family: var(--font-heading);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--color-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: var(--text-xl);
+	}
+
+	h2 a {
+		color: var(--color-heading);
+		text-decoration: none;
+	}
+
+	h2 a:hover {
+		color: var(--color-primary);
+	}
+
+	.excerpt {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	.more {
+		margin-top: auto;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		color: var(--color-primary);
+		text-decoration: none;
+	}
+
+	.more:hover {
+		text-decoration: underline;
+	}
+</style>

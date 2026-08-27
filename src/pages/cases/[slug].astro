@@ -1,0 +1,80 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CaseHero from '../../components/CaseHero.astro';
+import CaseChallenges from '../../components/CaseChallenges.astro';
+import CaseStrategies from '../../components/CaseStrategies.astro';
+import CaseResults from '../../components/CaseResults.astro';
+import CasesSidebarMenu from '../../components/CasesSidebarMenu.astro';
+import FinalCta from '../../components/FinalCta.astro';
+
+export async function getStaticPaths() {
+	const cases = await getCollection('cases');
+	return cases.map((entry) => ({
+		params: { slug: entry.data.slug },
+		props: { entry },
+	}));
+}
+
+interface Props {
+	entry: CollectionEntry<'cases'>;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+
+const articleSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: data.headline,
+	name: data.title,
+	description: data.seoDescription,
+	url: new URL(`/cases/${data.slug}/`, Astro.site).href,
+	author: {
+		'@type': 'Organization',
+		name: 'Guerova Marketing Digital',
+	},
+	publisher: {
+		'@type': 'Organization',
+		name: 'Guerova Marketing Digital',
+	},
+	about: {
+		'@type': 'Organization',
+		name: data.clientName,
+	},
+};
+---
+
+<Layout title={data.seoTitle} description={data.seoDescription} canonicalPath={`/cases/${data.slug}/`}>
+	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+	<CaseHero headline={data.headline} clientName={data.clientName} segment={data.segment} intro={data.intro} />
+	<CaseChallenges intro={data.challengesIntro} challenges={data.challenges} />
+	<CaseStrategies strategies={data.strategies} />
+	<CaseResults results={data.results} />
+	<section class="next-steps" aria-labelledby="next-steps-title">
+		<div class="site-container">
+			<h2 id="next-steps-title">Próximos passos da nossa jornada de sucesso</h2>
+			<p>{data.nextStepsText}</p>
+		</div>
+	</section>
+	<CasesSidebarMenu currentSlug={data.slug} />
+	<FinalCta />
+</Layout>
+
+<style>
+	.next-steps {
+		padding-block: var(--space-16);
+		background: var(--color-surface-alt);
+	}
+
+	.next-steps h2 {
+		margin: 0 0 var(--space-5);
+		max-width: 28ch;
+	}
+
+	.next-steps p {
+		margin: 0;
+		max-width: 52rem;
+		color: var(--color-text);
+	}
+</style>

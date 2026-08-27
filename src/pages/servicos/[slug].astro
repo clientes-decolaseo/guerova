@@ -1,0 +1,115 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import ServiceWhySection from '../../components/ServiceWhySection.astro';
+import ServiceBenefits from '../../components/ServiceBenefits.astro';
+import ServiceProcess from '../../components/ServiceProcess.astro';
+import ServiceGallery from '../../components/ServiceGallery.astro';
+import ServicesSidebarMenu from '../../components/ServicesSidebarMenu.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import imacBenef from '../../assets/home/imac-benef.png';
+
+export async function getStaticPaths() {
+	const services = await getCollection('services');
+	return services.map((service) => ({
+		params: { slug: service.data.slug },
+		props: { service },
+	}));
+}
+
+interface Props {
+	service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const data = service.data;
+
+const galleryModules = import.meta.glob<{ default: ImageMetadata }>(
+	'../../assets/services/**/*.{png,jpg,jpeg,webp}',
+	{ eager: true },
+);
+
+function resolveGallery(urls: string[] = []): ImageMetadata[] {
+	return urls.map((url) => {
+		const fileName = decodeURIComponent(url.split('/').pop() ?? '');
+		const match = Object.entries(galleryModules).find(([path]) => path.endsWith(`/${fileName}`));
+		if (!match) {
+			throw new Error(`Imagem de galeria não encontrada: ${fileName}`);
+		}
+		return match[1].default;
+	});
+}
+
+const galleryImages = data.galleryImages?.length ? resolveGallery(data.galleryImages) : [];
+
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	name: data.title,
+	description: data.seoDescription,
+	url: new URL(`/servicos/${data.slug}/`, Astro.site).href,
+	provider: {
+		'@type': 'Organization',
+		name: 'Guerova Marketing Digital',
+	},
+};
+---
+
+<Layout title={data.seoTitle} description={data.seoDescription} canonicalPath={`/servicos/${data.slug}/`}>
+	<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+	<ServiceHero
+		title={data.title}
+		subtitle={data.heroSubtitle}
+		intro={data.heroIntro}
+		heroImage={imacBenef}
+		eyebrow={data.heroEyebrow}
+	/>
+	<ServiceWhySection
+		title={data.whyTitle}
+		intro={data.whyIntro}
+		listLeft={data.whyListLeft}
+		listRight={data.whyListRight}
+	/>
+	<ServiceBenefits title={data.benefitsTitle} benefits={data.benefits} />
+	<ServiceProcess
+		eyebrow={data.processEyebrow}
+		title={data.processTitle}
+		intro={data.processIntro}
+		steps={data.processSteps}
+	/>
+	{
+		data.galleryTitle && galleryImages.length > 0 && (
+			<ServiceGallery title={data.galleryTitle} images={galleryImages} />
+		)
+	}
+	<section class="faq-wrap">
+		<div class="site-container">
+			<p class="eyebrow">{data.faqEyebrow}</p>
+			<h2>{data.faqTitle}</h2>
+			<p class="lead">{data.faqIntro}</p>
+			<FaqAccordion items={data.faqs} />
+		</div>
+	</section>
+	<ServicesSidebarMenu currentSlug={data.slug} />
+	<FinalCta />
+</Layout>
+
+<style>
+	.faq-wrap {
+		padding-block: var(--space-16);
+		background: var(--color-surface-alt);
+	}
+
+	.faq-wrap h2 {
+		margin: 0 0 var(--space-4);
+	}
+
+	.lead {
+		margin: 0 0 var(--space-8);
+		color: var(--color-text);
+		max-width: 46rem;
+	}
+</style>

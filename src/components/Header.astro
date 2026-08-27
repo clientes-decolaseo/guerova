@@ -1,0 +1,286 @@
+---
+import navigation from '../data/navigation.json';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+
+type NavChild = { label: string; href: string };
+type NavItem = { label: string; href: string; children?: NavChild[] };
+
+const items = navigation.primary as NavItem[];
+---
+
+<header class="site-header">
+	<div class="site-container header-inner">
+		<Logo variant="header" />
+
+		<input type="checkbox" id="nav-toggle" class="nav-toggle" />
+		<label for="nav-toggle" class="nav-toggle-label">
+			<span class="sr-only">Abrir ou fechar o menu</span>
+			<span class="hamburger" aria-hidden="true"></span>
+		</label>
+
+		<nav class="nav" aria-label="Menu principal">
+			<ul class="nav-list">
+				{
+					items.map((item) =>
+						item.children ? (
+							<li class="nav-item has-sub">
+								<details>
+									<summary>{item.label}</summary>
+									<ul class="nav-sub">
+										{item.children.map((child) => (
+											<li>
+												<a href={child.href}>{child.label}</a>
+											</li>
+										))}
+									</ul>
+								</details>
+							</li>
+						) : (
+							<li class="nav-item">
+								<a href={item.href}>{item.label}</a>
+							</li>
+						),
+					)
+				}
+				<li class="nav-cta">
+					<Button variant="menu-cta" href="https://cursos.guerova.com.br/" newTab>
+						Guerova Academy
+					</Button>
+				</li>
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		height: var(--header-height);
+		background: var(--color-bg);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 100%;
+		gap: var(--space-4);
+	}
+
+	.nav-toggle {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.nav-toggle-label {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: var(--radius-sm);
+		cursor: pointer;
+	}
+
+	.hamburger,
+	.hamburger::before,
+	.hamburger::after {
+		display: block;
+		width: 1.35rem;
+		height: 2px;
+		background: var(--color-heading);
+		border-radius: 2px;
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+
+	.hamburger {
+		position: relative;
+	}
+
+	.hamburger::before,
+	.hamburger::after {
+		content: '';
+		position: absolute;
+		left: 0;
+	}
+
+	.hamburger::before {
+		top: -6px;
+	}
+
+	.hamburger::after {
+		top: 6px;
+	}
+
+	.nav-toggle:checked + .nav-toggle-label .hamburger {
+		background: transparent;
+	}
+
+	.nav-toggle:checked + .nav-toggle-label .hamburger::before {
+		transform: translateY(6px) rotate(45deg);
+	}
+
+	.nav-toggle:checked + .nav-toggle-label .hamburger::after {
+		transform: translateY(-6px) rotate(-45deg);
+	}
+
+	.nav {
+		display: none;
+		position: absolute;
+		inset: var(--header-height) 0 auto 0;
+		background: var(--color-bg);
+		border-bottom: 1px solid var(--color-border);
+		padding: var(--space-4) var(--space-4) var(--space-6);
+		max-height: calc(100dvh - var(--header-height));
+		overflow: auto;
+	}
+
+	.nav-toggle:checked ~ .nav {
+		display: block;
+	}
+
+	.nav-list,
+	.nav-sub {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+	}
+
+	.nav-item > a,
+	.nav-item summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: var(--space-3) var(--space-3);
+		border-radius: var(--radius-sm);
+		font-family: var(--font-heading);
+		font-weight: 500;
+		font-size: var(--text-sm);
+		color: var(--color-heading);
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.nav-item > a:hover,
+	.nav-item summary:hover {
+		background: var(--color-surface);
+		color: var(--color-primary);
+	}
+
+	.nav-item summary {
+		list-style: none;
+	}
+
+	.nav-item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.nav-item summary::after {
+		content: '';
+		width: 0.4rem;
+		height: 0.4rem;
+		border-right: 2px solid currentColor;
+		border-bottom: 2px solid currentColor;
+		transform: rotate(45deg);
+		margin-left: var(--space-2);
+	}
+
+	.nav-sub {
+		padding: 0 0 var(--space-2) var(--space-4);
+	}
+
+	.nav-sub a {
+		display: block;
+		padding: var(--space-2) var(--space-3);
+		font-family: var(--font-heading);
+		font-size: var(--text-sm);
+		color: var(--color-text);
+		text-decoration: none;
+		border-radius: var(--radius-sm);
+	}
+
+	.nav-sub a:hover {
+		color: var(--color-primary);
+		background: var(--color-surface);
+	}
+
+	.nav-cta {
+		margin-top: var(--space-3);
+	}
+
+	.nav-cta :global(.btn-menu-cta) {
+		width: 100%;
+		padding-block: var(--space-3);
+	}
+
+	@media (min-width: 64rem) {
+		.nav-toggle-label {
+			display: none;
+		}
+
+		.nav {
+			display: block;
+			position: static;
+			padding: 0;
+			border: 0;
+			overflow: visible;
+			max-height: none;
+		}
+
+		.nav-list {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--space-1);
+		}
+
+		.nav-cta {
+			margin-top: 0;
+			margin-left: var(--space-2);
+			flex-shrink: 0;
+		}
+
+		.nav-cta :global(.btn-menu-cta) {
+			width: auto;
+			padding: var(--space-2) var(--space-4);
+			font-size: var(--text-xs);
+		}
+
+		.has-sub {
+			position: relative;
+		}
+
+		.has-sub .nav-sub {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			min-width: 17rem;
+			padding: var(--space-2);
+			background: var(--color-surface);
+			border: 1px solid var(--color-border);
+			box-shadow: 0 12px 32px color-mix(in srgb, var(--color-bg) 70%, transparent);
+			z-index: 20;
+		}
+
+		.has-sub details:hover > .nav-sub,
+		.has-sub details:focus-within > .nav-sub,
+		.has-sub details[open] > .nav-sub {
+			display: block;
+		}
+
+		.has-sub summary::after {
+			transform: rotate(45deg);
+			margin-top: -0.2rem;
+		}
+	}
+</style>

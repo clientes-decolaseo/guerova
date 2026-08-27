@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import BlogPostCard from '../../components/BlogPostCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+
+export async function getStaticPaths({ paginate }) {
+	const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+	);
+
+	return paginate(posts, { pageSize: 9 });
+}
+
+const { page } = Astro.props;
+const canonicalPath = page.currentPage === 1 ? '/blog/' : `/blog/${page.currentPage}/`;
+---
+
+<Layout
+	title={page.currentPage === 1 ? 'Blog Guerova' : `Blog Guerova — página ${page.currentPage}`}
+	description="Os melhores conteúdos sobre Marketing Digital para a sua empresa vender mais e se manter informada"
+	canonicalPath={canonicalPath}
+>
+	<section class="listing">
+		<div class="site-container">
+			<p class="eyebrow">Conteúdo</p>
+			<h1>Blog Guerova</h1>
+			<p class="lead">
+				Os melhores conteúdos sobre Marketing Digital para a sua empresa vender mais e se manter informada
+			</p>
+			{
+				page.data.length > 0 ? (
+					<div class="grid">
+						{page.data.map((post) => (
+							<BlogPostCard
+								title={post.data.title}
+								description={post.data.description}
+								pubDate={post.data.pubDate}
+								category={post.data.category}
+								href={`/blog/${post.data.slug}/`}
+								heroImage={post.data.heroImage}
+							/>
+						))}
+					</div>
+				) : (
+					<p class="empty">Em breve novos conteúdos sobre marketing digital.</p>
+				)
+			}
+			{
+				(page.url.prev || page.url.next) && (
+					<nav class="pager" aria-label="Paginação do blog">
+						{page.url.prev ? (
+							<a href={page.url.prev}>Anterior</a>
+						) : (
+							<span aria-hidden="true" />
+						)}
+						<p>
+							Página {page.currentPage} de {page.lastPage}
+						</p>
+						{page.url.next ? <a href={page.url.next}>Próxima</a> : <span aria-hidden="true" />}
+					</nav>
+				)
+			}
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.listing {
+		padding-block: var(--space-16);
+	}
+
+	h1 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.lead,
+	.empty {
+		margin: 0;
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.grid {
+		display: grid;
+		gap: var(--space-6);
+		margin-top: var(--space-10);
+	}
+
+	.pager {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+		gap: var(--space-4);
+		margin-top: var(--space-12);
+	}
+
+	.pager p {
+		margin: 0;
+		text-align: center;
+		color: var(--color-text);
+		font-size: var(--text-sm);
+	}
+
+	.pager a {
+		font-weight: 600;
+		color: var(--color-primary);
+		text-decoration: none;
+	}
+
+	.pager a:last-of-type,
+	.pager span:last-child {
+		justify-self: end;
+	}
+
+	.pager a:hover {
+		text-decoration: underline;
+	}
+
+	@media (min-width: 48rem) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

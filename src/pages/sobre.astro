@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import FinalCta from '../components/FinalCta.astro';
+import quemSomosBg from '../assets/home/quem-somos-bg.jpg?url';
+import clientesPrint from '../assets/home/clientes-print.png';
+import eronFounder from '../assets/sobre/eron-founder.jpg';
+---
+
+<Layout
+	title="Sobre - Guerova Marketing Digital"
+	description="A agência Guerova Marketing Digital em Suzano é uma agência com foco em vendas para seus clientes, conheça e surpreenda-se!"
+	canonicalPath="/sobre/"
+>
+	<section
+		class="values-hero section-dark"
+		aria-labelledby="values-title"
+		style={`--values-hero-bg: url('${quemSomosBg}')`}
+	>
+		<div class="site-container values-grid">
+			<div class="values-copy">
+				<p class="eyebrow">Nossos Valores</p>
+				<h1 id="values-title">
+					Estratégias Inteligentes, Resultados Reais – Escolha a Guerova para Performance em Marketing Digital.
+				</h1>
+				<p>
+					Combinamos dados, criatividade e inteligência artificial para impulsionar marcas com consistência e
+					crescimento sustentável.
+				</p>
+				<ul class="values-list">
+					<li><strong>Provocação:</strong> desafiamos o que não funciona.</li>
+					<li><strong>Envolvimento:</strong> cuidamos do seu negócio como se fosse nosso.</li>
+					<li><strong>Resultado:</strong> tudo que fazemos precisa gerar performance mensurável.</li>
+				</ul>
+			</div>
+			<div class="value-cards">
+				<article class="value-card vision">
+					<p class="eyebrow">Nossa Visão</p>
+					<h4>Elevar a Presença Digital de Negócios com Estratégia, Inovação e Marketing Digital Moderno.</h4>
+					<p>
+						Transformamos empresas por meio de soluções inteligentes que fortalecem posicionamento, aceleram
+						resultados e ampliam oportunidades online.
+					</p>
+				</article>
+				<article class="value-card mission">
+					<p class="eyebrow">Nossa Missão</p>
+					<h4>Desbloquear o Potencial de Marcas no Mundo Digital com Estratégia e Performance.</h4>
+					<p>Ser reconhecida como a agência que transforma o impossível em resultado, expandindo nossa metodologia por todo o Brasil.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="institutional" aria-labelledby="institutional-title">
+		<div class="site-container">
+			<h2 id="institutional-title">Agência de Marketing Digital em Suzano – Tecnologia, Performance e Resultados</h2>
+			<p>
+				Se você busca uma <strong>Agência de Marketing Digital em Suzano</strong> que alia tecnologia, performance e
+				inteligência artificial para maximizar seus resultados, a <strong>Guerova</strong> é a escolha certa.
+			</p>
+			<p>
+				Estamos localizados em <strong>Suzano/SP</strong>, mas atendemos empresas de todo o Brasil com um atendimento
+				diferenciado e soluções de <strong>marketing digital personalizadas</strong>. Nosso diferencial está na
+				aplicação de <strong>inteligência artificial</strong>, possibilitando automação, otimização de processos e
+				maior previsibilidade de resultados.
+			</p>
+			<p>
+				A <strong>Guerova</strong> ajuda sua empresa a <strong>crescer de forma inteligente e escalável</strong>,
+				garantindo estratégias digitais que realmente trazem retorno.
+			</p>
+			<p>
+				A agência foi contemplada com o Selo <strong>USP DNA</strong>, que reconhece ex-alunos que tiveram sucesso
+				como empreendedores, o que é o caso do nosso SEO <strong>Eron Soares</strong>.
+			</p>
+		</div>
+	</section>
+
+	<section class="proof" aria-labelledby="proof-title">
+		<div class="site-container">
+			<h2 id="proof-title">Já atendemos mais de 500 clientes dentro e fora do Brasil!</h2>
+			<Image
+				src={clientesPrint}
+				alt="Depoimentos e avaliações de clientes da Guerova Marketing Digital no Google"
+				width={1024}
+				height={576}
+				format="webp"
+				quality="mid"
+				loading="lazy"
+				sizes="(min-width: 64rem) 960px, 100vw"
+			/>
+		</div>
+	</section>
+
+	<section class="founder" aria-labelledby="founder-title">
+		<div class="site-container founder-grid">
+			<Image
+				src={eronFounder}
+				alt="Retrato de Eron Soares, fundador e diretor da Guerova Marketing Digital"
+				width={683}
+				height={1024}
+				format="webp"
+				quality="mid"
+				loading="lazy"
+				sizes="(min-width: 64rem) 360px, 80vw"
+			/>
+			<div>
+				<h2 id="founder-title">Sobre o Fundador</h2>
+				<p>
+					Eron é Diretor da Guerova Marketing Digital e também atua como palestrante, compartilhando sua experiência
+					em marketing, tecnologia e inovação.
+				</p>
+				<p>
+					Formado em Análise e Desenvolvimento de Sistemas e com MBA em Marketing Digital pela Universidade de São
+					Paulo (USP), construiu uma trajetória marcada pela busca constante por evolução e resultados.
+				</p>
+				<p>
+					Com experiências internacionais que ampliaram sua visão estratégica, fundou a Guerova em 2019,
+					desenvolvendo um método próprio e eficiente que integra marketing, vendas e inteligência artificial para
+					potencializar o crescimento dos clientes.
+				</p>
+				<p>
+					Ao longo de sua jornada, conquistou o selo USP de Inovação e foi vencedor do Prêmio SEBRAE de Inovação em
+					2025. Atualmente, lidera a expansão da empresa no Brasil e no exterior, oferecendo soluções completas em
+					marketing digital e tecnologia.
+				</p>
+				<p>Apaixonado por viagens e música, Eron busca constantemente novas referências para inovar e transformar negócios.</p>
+			</div>
+		</div>
+	</section>
+
+	<FinalCta />
+</Layout>
+
+<style>
+	.values-hero {
+		position: relative;
+		isolation: isolate;
+		padding-block: var(--space-16);
+		background-color: var(--color-bg-deep);
+		background-image:
+			linear-gradient(rgba(12, 6, 32, 0.82), rgba(12, 6, 32, 0.82)), var(--values-hero-bg);
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	.values-grid,
+	.founder-grid {
+		display: grid;
+		gap: var(--space-10);
+		align-items: center;
+	}
+
+	.values-copy h1,
+	.institutional h2,
+	.proof h2,
+	.founder h2 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.values-copy p,
+	.institutional p,
+	.founder p {
+		margin: 0 0 var(--space-4);
+		color: var(--color-text);
+		max-width: 46rem;
+	}
+
+	.values-list {
+		margin: var(--space-6) 0 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.values-list li {
+		padding: var(--space-3) 0;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.value-cards {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.value-card {
+		padding: var(--space-8);
+		border-radius: var(--radius-lg);
+	}
+
+	.value-card h4 {
+		margin: 0 0 var(--space-4);
+		font-size: var(--text-xl);
+		color: var(--color-heading);
+	}
+
+	.value-card p {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	.value-card .eyebrow {
+		color: var(--color-primary);
+	}
+
+	.vision {
+		background:
+			radial-gradient(ellipse at top left, color-mix(in srgb, var(--color-accent-vivid) 32%, transparent), transparent 62%),
+			var(--color-surface-alt-2);
+	}
+
+	.mission {
+		background: var(--color-bg-deep);
+	}
+
+	.institutional,
+	.proof,
+	.founder {
+		padding-block: var(--space-16);
+	}
+
+	.proof {
+		background: var(--color-surface-alt);
+	}
+
+	.proof :global(img),
+	.founder :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-lg);
+	}
+
+	@media (min-width: 64rem) {
+		.values-grid {
+			grid-template-columns: 1.1fr 0.9fr;
+		}
+
+		.founder-grid {
+			grid-template-columns: 0.72fr 1.28fr;
+			align-items: start;
+		}
+	}
+</style>

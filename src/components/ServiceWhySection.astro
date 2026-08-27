@@ -1,0 +1,93 @@
+---
+interface Props {
+	title: string;
+	intro: string;
+	listLeft: string[];
+	listRight: string[];
+}
+
+const { title, intro, listLeft, listRight } = Astro.props;
+---
+
+<section class="why" aria-labelledby="why-title">
+	<div class="site-container">
+		<h2 id="why-title">{title}</h2>
+		<p>{intro}</p>
+		<div class="why-grid">
+			<ul>
+				{
+					listLeft.map((item) => (
+						<li>
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<circle cx="12" cy="12" r="10" fill="var(--color-whatsapp)"></circle>
+								<path d="M7.5 12.5 10.5 15.5 16.5 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+							</svg>
+							<span>{item}</span>
+						</li>
+					))
+				}
+			</ul>
+			<ul>
+				{
+					listRight.map((item) => (
+						<li>
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<circle cx="12" cy="12" r="10" fill="var(--color-whatsapp)"></circle>
+								<path d="M7.5 12.5 10.5 15.5 16.5 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+							</svg>
+							<span>{item}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.why {
+		padding-block: var(--space-16);
+	}
+
+	.why h2 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.why p {
+		margin: 0 0 var(--space-8);
+		color: var(--color-text);
+		max-width: 52rem;
+	}
+
+	.why-grid {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.why ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.why li {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		font-weight: 500;
+	}
+
+	.why svg {
+		flex-shrink: 0;
+		margin-top: 0.15rem;
+	}
+
+	@media (min-width: 64rem) {
+		.why-grid {
+			grid-template-columns: 1fr 1fr;
+			gap: var(--space-10);
+		}
+	}
+</style>

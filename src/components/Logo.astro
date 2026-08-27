@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import brandLogo from '../assets/brand/guerova-logo.png';
+
+interface Props {
+	variant?: 'header' | 'footer';
+}
+
+const { variant = 'header' } = Astro.props;
+const isFooter = variant === 'footer';
+---
+
+<a
+	class:list={['logo', isFooter && 'is-footer']}
+	href="/"
+	aria-label="Guerova Marketing Digital — página inicial"
+>
+	{
+		isFooter ? (
+			<Image
+				src={brandLogo}
+				alt=""
+				width={542}
+				height={144}
+				format="webp"
+				quality="max"
+				loading="lazy"
+			/>
+		) : (
+			<Image
+				src={brandLogo}
+				alt=""
+				width={332}
+				height={88}
+				format="webp"
+				quality="max"
+				loading="eager"
+				fetchpriority="high"
+			/>
+		)
+	}
+</a>
+
+<style>
+	.logo {
+		display: inline-block;
+		flex-shrink: 0;
+		line-height: 0;
+		text-decoration: none;
+	}
+
+	.logo :global(img) {
+		display: block;
+		width: 166px;
+		height: 44px;
+	}
+
+	.logo.is-footer :global(img) {
+		width: 264px;
+		height: 70px;
+	}
+</style>

@@ -1,0 +1,77 @@
+---
+import WhatsAppCta from './WhatsAppCta.astro';
+import guerovaBg from '../assets/patterns/guerova-bg.png?url';
+
+interface Props {
+	title?: string;
+	lead?: string;
+	note?: string;
+}
+
+const {
+	title = 'Seu marketing está gerando resultado ou só gastando verba?',
+	lead = 'Saia do convencional, e venha fazer o Marketing que Supera!',
+	note = 'Guerova Marketing Digital em Suzano',
+} = Astro.props;
+---
+
+<section
+	class="final-cta section-dark"
+	aria-labelledby="final-cta-title"
+	style={`--final-cta-bg: url('${guerovaBg}')`}
+>
+	<div class="site-container final-cta-inner">
+		<h2 id="final-cta-title">{title}</h2>
+		<p>{lead}</p>
+		<p class="final-cta-note">{note}</p>
+		<div class="cta-row">
+			<WhatsAppCta label="Fale conosco" variant="primary" />
+			<a href="/materiais/diagnostico-em-marketing-digital/" class="btn-outline">Diagnóstico Gratuíto</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.final-cta {
+		position: relative;
+		isolation: isolate;
+		padding-block: var(--space-16);
+		background-color: #000000;
+		background-image: var(--final-cta-bg);
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	.final-cta::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background-color: #000000;
+		opacity: 0.44;
+	}
+
+	.final-cta-inner {
+		position: relative;
+		z-index: 1;
+		text-align: center;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-6);
+	}
+
+	.final-cta h2 {
+		margin: 0;
+		max-width: 28ch;
+	}
+
+	.final-cta p {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	.final-cta-note {
+		font-size: var(--text-sm);
+	}
+</style>

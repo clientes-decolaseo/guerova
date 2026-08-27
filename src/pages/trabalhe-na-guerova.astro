@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import logoHorizontal from '../assets/trabalhe/logo-horizontal.webp';
+---
+
+<Layout
+	title="Trabalhe na Guerova Marketing Digital - Guerova Marketing Digital"
+	description="Quer fazer parte do time Guerova? Preencha o formulário e venha trabalhar com marketing digital de alta performance."
+	canonicalPath="/trabalhe-na-guerova/"
+	standalone
+>
+	<section class="trabalhe" aria-labelledby="trabalhe-title">
+		<h2 id="trabalhe-title">Trabalhe na</h2>
+		<Image
+			src={logoHorizontal}
+			alt="Guerova Marketing Digital"
+			width={800}
+			height={156}
+			format="webp"
+			quality="mid"
+			loading="eager"
+			fetchpriority="high"
+		/>
+		<img
+			src="/trabalhe/face-mkt-guerova.gif"
+			alt="Animação ilustrativa da Guerova"
+			width="480"
+			height="480"
+			loading="lazy"
+			decoding="async"
+		/>
+		<div class="cta">
+			<Button variant="primary" href="https://forms.gle/Lzg74if5219UEdNF8" newTab>
+				Eu quero ser Guerova
+			</Button>
+			<p>Clique Aqui!</p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.trabalhe {
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: var(--space-6);
+		min-height: 100dvh;
+		padding: var(--space-8);
+		text-align: center;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: var(--text-3xl);
+	}
+
+	.trabalhe :global(img) {
+		width: auto;
+		max-width: min(100%, 50rem);
+		height: auto;
+		margin-inline: auto;
+	}
+
+	.trabalhe img[src$='.gif'] {
+		max-width: min(100%, 30rem);
+	}
+
+	.cta {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-3);
+	}
+
+	.cta p {
+		margin: 0;
+		font-size: var(--text-sm);
+		color: var(--color-heading);
+	}
+</style>

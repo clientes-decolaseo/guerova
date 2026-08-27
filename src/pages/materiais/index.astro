@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Layout
+	title="Materiais - Guerova Marketing Digital"
+	description="Faça o Diagnóstico em Marketing Digital da sua empresa, e veja quais os principais pontos de atenção para você ter resultados!"
+	canonicalPath="/materiais/"
+>
+	<section class="listing">
+		<div class="site-container">
+			<p class="eyebrow">Conteúdos gratuitos</p>
+			<h1>Materiais</h1>
+			<p class="lead">Ferramentas e conteúdos para avaliar e fortalecer o marketing digital da sua empresa.</p>
+			<article class="card">
+				<h2>Diagnóstico em Marketing Digital</h2>
+				<p>Faça o Diagnóstico em Marketing Digital da sua empresa, e veja quais os principais pontos de atenção para você ter resultados!</p>
+				<a href="/materiais/diagnostico-em-marketing-digital/">Acessar diagnóstico</a>
+			</article>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.listing {
+		padding-block: var(--space-16);
+	}
+
+	h1 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.lead {
+		margin: 0 0 var(--space-10);
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.card {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+		padding: var(--space-8);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+	}
+
+	.card h2 {
+		margin: 0;
+		font-size: var(--text-xl);
+	}
+
+	.card p {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	.card a {
+		font-weight: 600;
+		color: var(--color-primary);
+		text-decoration: none;
+	}
+
+	.card a:hover {
+		text-decoration: underline;
+	}
+</style>

@@ -1,0 +1,67 @@
+{
+  "primary": [
+    { "label": "Home", "href": "/" },
+    { "label": "Sobre", "href": "/sobre/" },
+    {
+      "label": "Serviços",
+      "href": "/servicos/",
+      "children": [
+        { "label": "Gestão de Tráfego", "href": "/servicos/gestao-de-trafego/" },
+        { "label": "Gestão de Redes Sociais", "href": "/servicos/gestao-de-redes-sociais/" },
+        {
+          "label": "Desenvolvimento de Website",
+          "href": "/servicos/desenvolvimento-de-website-e-pagina-de-vendas/"
+        },
+        { "label": "SEO", "href": "/servicos/seo-search-engine-optimization/" },
+        {
+          "label": "Marketing Digital com IA",
+          "href": "/servicos/sistemas-com-inteligencia-artificial-para-marketing-digital/"
+        },
+        { "label": "Automação de Marketing", "href": "/servicos/automacao-de-marketing-digital/" },
+        { "label": "Lançamento de Cursos", "href": "/servicos/lancamento-de-cursos-on-line/" }
+      ]
+    },
+    {
+      "label": "Cases",
+      "href": "/cases/",
+      "children": [
+        { "label": "Advogados", "href": "/cases/marketing-para-advogados/" },
+        { "label": "Clínicas Odontológicas", "href": "/cases/marketing-para-clinicas-odontologicas/" },
+        { "label": "E-commerce", "href": "/cases/marketing-para-ecommerce-loja-virtual/" },
+        { "label": "Eventos/Buffet Infantil", "href": "/cases/marketing-para-eventos-buffet-infantil/" },
+        {
+          "label": "Escritório de Contabilidade",
+          "href": "/cases/marketing-para-escritorio-de-contabilidade/"
+        },
+        { "label": "Academias", "href": "/cases/marketing-para-academias/" },
+        { "label": "Escolas", "href": "/cases/marketing-para-escolas/" },
+        { "label": "Empresas nos EUA", "href": "/cases/marketing-digital-para-empresas-nos-estados-unidos/" },
+        { "label": "Laboratório de Exames", "href": "/cases/marketing-para-laboratorio-de-exames/" },
+        {
+          "label": "Engenharia e Segurança do Trabalho",
+          "href": "/cases/marketing-para-empresa-de-engenharia-e-seguranca-do-trabalho/"
+        },
+        { "label": "Distribuidoras de Gás", "href": "/cases/marketing-para-distribuidoras-de-gas/" }
+      ]
+    },
+    { "label": "Materiais", "href": "/materiais/" },
+    { "label": "Cursos", "href": "/cursos/" },
+    { "label": "Contato", "href": "/contato/" },
+    { "label": "Blog", "href": "/blog/" }
+  ],
+  "footerServices": [
+    { "label": "Gestão de Tráfego", "href": "/servicos/gestao-de-trafego/" },
+    { "label": "Gestão de Redes Sociais", "href": "/servicos/gestao-de-redes-sociais/" },
+    {
+      "label": "Desenvolvimento de Website",
+      "href": "/servicos/desenvolvimento-de-website-e-pagina-de-vendas/"
+    },
+    { "label": "SEO", "href": "/servicos/seo-search-engine-optimization/" },
+    {
+      "label": "Marketing Digital com IA",
+      "href": "/servicos/sistemas-com-inteligencia-artificial-para-marketing-digital/"
+    },
+    { "label": "Automação de Marketing", "href": "/servicos/automacao-de-marketing-digital/" },
+    { "label": "Guerova Academy", "href": "/cursos/" }
+  ]
+}

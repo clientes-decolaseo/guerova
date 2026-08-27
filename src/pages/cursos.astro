@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout
+	title="Cursos - Guerova Marketing Digital"
+	description="Aprenda marketing digital com especialistas — cursos completos em tráfego, redes sociais e estratégias eficazes."
+	canonicalPath="/cursos/"
+>
+	<section class="academy" aria-labelledby="academy-title">
+		<div class="site-container academy-inner">
+			<h1 id="academy-title">Guerova Academy</h1>
+			<p>
+				Aprenda marketing digital com especialistas — cursos completos em tráfego, redes sociais e estratégias
+				eficazes.
+			</p>
+			<Button variant="menu-cta" href="https://cursos.guerova.com.br/" newTab>
+				Acessar Guerova Academy
+			</Button>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.academy {
+		padding-block: var(--space-16);
+	}
+
+	.academy-inner {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-6);
+		max-width: 46rem;
+	}
+
+	h1 {
+		margin: 0;
+	}
+
+	p {
+		margin: 0;
+		color: var(--color-text);
+	}
+</style>

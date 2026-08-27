@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import WhatsAppCta from './WhatsAppCta.astro';
+
+interface Props {
+	title: string;
+	subtitle: string;
+	intro: string;
+	heroImage: ImageMetadata;
+	eyebrow?: string;
+}
+
+const { title, subtitle, intro, heroImage, eyebrow } = Astro.props;
+
+function formatIntro(text: string) {
+	return text
+		.split(/\n\n+/)
+		.map((paragraph) => paragraph.trim())
+		.filter(Boolean)
+		.map((paragraph) => paragraph.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'));
+}
+
+const paragraphs = formatIntro(intro);
+---
+
+<section class="service-hero">
+	<div class="site-container hero-grid">
+		<div class="hero-copy">
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<h1>{title}</h1>
+			<h2>{subtitle}</h2>
+			{paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+			<div class="cta-row">
+				<WhatsAppCta label="Fale conosco" variant="primary" />
+				<a href="/materiais/diagnostico-em-marketing-digital/" class="btn-outline">Diagnóstico Gratuíto</a>
+			</div>
+		</div>
+		<div class="hero-media">
+			<Image
+				src={heroImage}
+				alt="Painel de resultados de marketing digital da Guerova"
+				width={heroImage.width}
+				height={heroImage.height}
+				format="webp"
+				quality="mid"
+				loading="eager"
+				fetchpriority="high"
+				sizes="(min-width: 64rem) 420px, 80vw"
+			/>
+		</div>
+	</div>
+</section>
+
+<style>
+	.service-hero {
+		padding-block: var(--space-16);
+		background: var(--color-surface-alt);
+	}
+
+	.hero-grid {
+		display: grid;
+		gap: var(--space-10);
+		align-items: center;
+	}
+
+	.hero-copy h1 {
+		margin: 0 0 var(--space-4);
+	}
+
+	.hero-copy h2 {
+		margin: 0 0 var(--space-5);
+		font-size: var(--text-2xl);
+		font-weight: 600;
+		color: var(--color-heading);
+	}
+
+	.hero-copy p {
+		margin: 0 0 var(--space-4);
+		color: var(--color-text);
+		max-width: 46rem;
+	}
+
+	.hero-media :global(img) {
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 64rem) {
+		.hero-grid {
+			grid-template-columns: 1.15fr 0.85fr;
+		}
+	}
+</style>

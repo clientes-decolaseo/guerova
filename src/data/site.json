@@ -1,0 +1,50 @@
+{
+  "name": "Guerova Marketing Digital",
+  "tagline": "Estratégia, dados e IA para impulsionar resultados reais e gerar crescimento sustentável para empresas utilizando Marketing Digital.",
+  "url": "https://guerova.com.br",
+  "whatsappUrl": "https://wa.link/3mdte9",
+  "phoneDisplay": "(11) 97349-6053 (Whatsapp)",
+  "address": "Rua Abdo Rachid, 160 Sala 04 – Centro, Suzano – São Paulo",
+  "hours": "Seg à Sex das 09h às 18h",
+  "cnpj": "33.324.490/0001-30",
+  "cities": [
+    "Suzano",
+    "Mogi das Cruzes",
+    "Poá",
+    "Ferraz de Vasconcelos",
+    "Arujá",
+    "Itaquaquecetuba"
+  ],
+  "social": [
+    {
+      "name": "Facebook",
+      "href": "https://www.facebook.com/guerovamarketing",
+      "icon": "facebook"
+    },
+    {
+      "name": "Instagram",
+      "href": "https://www.instagram.com/guerovamarketing/",
+      "icon": "instagram"
+    },
+    {
+      "name": "LinkedIn",
+      "href": "https://www.linkedin.com/company/guerovamarketing",
+      "icon": "linkedin"
+    },
+    {
+      "name": "YouTube",
+      "href": "https://www.youtube.com/@guerovamarketing",
+      "icon": "youtube"
+    },
+    {
+      "name": "X",
+      "href": "https://x.com/guerovamarketing",
+      "icon": "x"
+    },
+    {
+      "name": "Pinterest",
+      "href": "https://br.pinterest.com/guerovamarketing/",
+      "icon": "pinterest"
+    }
+  ]
+}

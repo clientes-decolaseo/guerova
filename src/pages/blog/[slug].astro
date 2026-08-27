@@ -1,0 +1,120 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import BlogPostHeader from '../../components/BlogPostHeader.astro';
+import BlogPostCard from '../../components/BlogPostCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import GallerySimple from '../../components/GallerySimple.astro';
+import VideoFacade from '../../components/VideoFacade.astro';
+import { logoGallery } from '../../data/logo-gallery';
+import { getPublishedPosts, getRelatedPosts } from '../../lib/blog';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => !data.draft);
+	return posts
+		.slice()
+		.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+		.map((post) => ({
+			params: { slug: post.data.slug },
+			props: { post },
+		}));
+}
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const related = getRelatedPosts(await getPublishedPosts(), post);
+
+const blogSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: post.data.title,
+	description: post.data.description,
+	datePublished: post.data.pubDate.toISOString(),
+	url: new URL(`/blog/${post.data.slug}/`, Astro.site).href,
+	author: {
+		'@type': 'Organization',
+		name: 'Guerova Marketing Digital',
+	},
+	publisher: {
+		'@type': 'Organization',
+		name: 'Guerova Marketing Digital',
+	},
+};
+---
+
+<Layout title={post.data.title} description={post.data.description} canonicalPath={`/blog/${post.data.slug}/`}>
+	<script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
+	<BlogPostHeader
+		title={post.data.title}
+		pubDate={post.data.pubDate}
+		category={post.data.category}
+		heroImage={post.data.heroImage}
+	/>
+	<article
+		class:list={[
+			'prose',
+			'site-container',
+			{ 'prose-books': post.data.slug === 'melhores-livros-de-marketing-e-vendas' },
+		]}
+	>
+		<Content components={{ VideoFacade }} />
+		{
+			post.data.slug === 'marcas-que-mudaram-de-logotipo' && (
+				<GallerySimple images={logoGallery} />
+			)
+		}
+	</article>
+	{
+		related.length > 0 && (
+			<section class="related" aria-labelledby="related-title">
+				<div class="site-container">
+					<h2 id="related-title">Leia também</h2>
+					<div class="grid">
+						{related.map((entry) => (
+							<BlogPostCard
+								title={entry.data.title}
+								description={entry.data.description}
+								pubDate={entry.data.pubDate}
+								category={entry.data.category}
+								href={`/blog/${entry.data.slug}/`}
+								heroImage={entry.data.heroImage}
+							/>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+	<FinalCta />
+</Layout>
+
+<style>
+	.prose {
+		padding-bottom: var(--space-16);
+	}
+
+	.related {
+		padding-block: var(--space-16);
+		background: var(--color-surface-alt);
+	}
+
+	.related h2 {
+		margin: 0 0 var(--space-8);
+	}
+
+	.grid {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	@media (min-width: 64rem) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

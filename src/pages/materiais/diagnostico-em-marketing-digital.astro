@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FinalCta from '../../components/FinalCta.astro';
+---
+
+<Layout
+	title="Diagnóstico em Marketing Digital - Guerova Marketing Digital"
+	description="Faça o Diagnóstico em Marketing Digital da sua empresa, e veja quais os principais pontos de atenção para você ter resultados!"
+	canonicalPath="/materiais/diagnostico-em-marketing-digital/"
+>
+	<section class="intro">
+		<div class="site-container">
+			<h1>Diagnóstico em Marketing Digital</h1>
+			<p>
+				Faça o Diagnóstico em Marketing Digital da sua empresa, e veja quais os principais pontos de atenção para você
+				ter resultados!
+			</p>
+		</div>
+	</section>
+
+	<section class="embed" aria-label="Ferramenta de diagnóstico em marketing digital">
+		<div class="site-container">
+			<div class="frame">
+				<iframe
+					src="https://diagnostico-mkt-guerova.lovable.app/embed?start=1"
+					title="Diagnóstico em Marketing Digital Guerova"
+					loading="lazy"
+					width="100%"
+				></iframe>
+			</div>
+		</div>
+	</section>
+
+	<FinalCta />
+</Layout>
+
+<style>
+	.intro {
+		padding-block: var(--space-16) var(--space-8);
+	}
+
+	h1 {
+		margin: 0 0 var(--space-5);
+	}
+
+	p {
+		margin: 0;
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.embed {
+		padding-bottom: var(--space-16);
+	}
+
+	.frame {
+		min-height: 700px;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+	}
+
+	.frame iframe {
+		display: block;
+		width: 100%;
+		min-height: 700px;
+		border: none;
+	}
+</style>

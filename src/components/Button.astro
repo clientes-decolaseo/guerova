@@ -1,0 +1,21 @@
+---
+interface Props {
+	href: string;
+	variant: 'primary' | 'outline' | 'menu-cta' | 'whatsapp-pill' | 'career';
+	class?: string;
+	newTab?: boolean;
+	ariaLabel?: string;
+}
+
+const { href, variant, newTab = false, ariaLabel, class: className } = Astro.props;
+---
+
+<a
+	class:list={[`btn-${variant}`, className]}
+	href={href}
+	target={newTab ? '_blank' : undefined}
+	rel={newTab ? 'noopener noreferrer' : undefined}
+	aria-label={ariaLabel}
+>
+	<slot />
+</a>

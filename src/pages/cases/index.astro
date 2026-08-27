@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { sortCasesByMenu } from '../../lib/case-order';
+
+const cases = sortCasesByMenu(await getCollection('cases'));
+---
+
+<Layout
+	title="Cases de Marketing Digital | Guerova"
+	description="Veja como a Guerova Marketing Digital gerou resultados reais para academias, clínicas, escritórios, e-commerces e outros segmentos."
+	canonicalPath="/cases/"
+>
+	<section class="listing">
+		<div class="site-container">
+			<p class="eyebrow">Resultados reais</p>
+			<h1>Cases de Marketing Digital</h1>
+			<p class="lead">
+				Conheça projetos em que estratégia, conteúdo e campanhas digitais geraram mais leads, vendas e presença
+				online para nossos clientes.
+			</p>
+			<div class="grid">
+				{
+					cases.map((entry) => (
+						<CaseCard
+							clientName={entry.data.clientName}
+							segment={entry.data.segment}
+							stat={entry.data.results[0]?.stat ?? entry.data.title}
+							href={`/cases/${entry.data.slug}/`}
+						/>
+					))
+				}
+			</div>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.listing {
+		padding-block: var(--space-16);
+	}
+
+	h1 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.lead {
+		margin: 0;
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.grid {
+		display: grid;
+		gap: var(--space-6);
+		margin-top: var(--space-10);
+	}
+
+	@media (min-width: 48rem) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

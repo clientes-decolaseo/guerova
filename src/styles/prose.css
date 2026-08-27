@@ -1,0 +1,98 @@
+.prose {
+	max-width: 46rem;
+	color: var(--color-text);
+}
+
+.prose :where(h2, h3, h4) {
+	margin: var(--space-10) 0 var(--space-4);
+	color: var(--color-heading);
+}
+
+.prose :where(h2) {
+	font-size: var(--text-2xl);
+}
+
+.prose :where(h3) {
+	font-size: var(--text-xl);
+}
+
+.prose :where(p) {
+	margin: 0 0 var(--space-5);
+}
+
+.prose :where(blockquote) {
+	margin: 0 0 var(--space-6);
+	padding: var(--space-4) var(--space-6);
+	border-left: 4px solid var(--color-primary);
+	background: var(--color-surface);
+	border-radius: 0 var(--radius-md) var(--radius-md) 0;
+	color: var(--color-text);
+	font-style: italic;
+}
+
+.prose :where(ul, ol) {
+	margin: 0 0 var(--space-6);
+	padding-left: 1.25rem;
+	display: grid;
+	gap: var(--space-2);
+}
+
+.prose :where(li) {
+	padding-left: var(--space-1);
+}
+
+.prose :where(strong) {
+	color: var(--color-text);
+	font-weight: 600;
+}
+
+.prose :where(a) {
+	color: var(--color-primary);
+	text-underline-offset: 0.2em;
+}
+
+.prose :where(a):hover {
+	color: var(--color-heading);
+}
+
+.prose :where(img) {
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-md);
+	margin: 0 0 var(--space-6);
+}
+
+.prose :where(hr) {
+	margin: var(--space-10) 0;
+	border: 0;
+	border-top: 1px solid var(--color-border);
+}
+
+.prose-books p:has(> img) {
+	clear: left;
+	float: left;
+	width: min(9.5rem, 34%);
+	margin: 0 var(--space-6) var(--space-5) 0;
+}
+
+.prose-books p:has(> img) img {
+	margin: 0;
+}
+
+.prose-books h4,
+.prose-books h3 {
+	clear: both;
+}
+
+.prose-books::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+
+@media (max-width: 39.99rem) {
+	.prose-books p:has(> img) {
+		float: none;
+		width: min(11rem, 46%);
+	}
+}

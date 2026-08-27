@@ -1,0 +1,99 @@
+---
+interface Strategy {
+	title: string;
+	description: string;
+	bullets?: string[];
+}
+
+interface Props {
+	strategies: Strategy[];
+}
+
+const { strategies } = Astro.props;
+---
+
+<section class="strategies" aria-labelledby="strategies-title">
+	<div class="site-container">
+		<h2 id="strategies-title">Estratégias aplicadas</h2>
+		<ol>
+			{
+				strategies.map((strategy, index) => (
+					<li>
+						<span class="num">{index + 1}</span>
+						<div class="copy">
+							<h3>{strategy.title}</h3>
+							<p>{strategy.description}</p>
+							{strategy.bullets && strategy.bullets.length > 0 && (
+								<ul>
+									{strategy.bullets.map((bullet) => (
+										<li>{bullet}</li>
+									))}
+								</ul>
+							)}
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.strategies {
+		padding-block: var(--space-16);
+		background: var(--color-surface-alt);
+	}
+
+	h2 {
+		margin: 0 0 var(--space-10);
+	}
+
+	ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	ol > li {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: var(--space-5);
+		align-items: start;
+	}
+
+	.num {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 999px;
+		background: var(--color-primary);
+		color: var(--color-heading);
+		font-family: var(--font-heading);
+		font-weight: 700;
+	}
+
+	.copy {
+		padding-top: 0.2rem;
+	}
+
+	h3 {
+		margin: 0 0 var(--space-3);
+		font-size: var(--text-xl);
+	}
+
+	.copy > p {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	.copy ul {
+		margin: var(--space-4) 0 0;
+		padding-left: 1.25rem;
+		display: grid;
+		gap: var(--space-2);
+		color: var(--color-text);
+	}
+</style>

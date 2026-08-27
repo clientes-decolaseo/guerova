@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FinalCta from '../components/FinalCta.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import site from '../data/site.json';
+
+const mapSrc =
+	'https://maps.google.com/maps?q=Rua%20Abdo%20Rachid%2C%20160%20Sala%2004%20%E2%80%93%20Centro%2C%20Suzano%20%E2%80%93%20S%C3%A3o%20Paulo&t=m&z=15&output=embed&iwloc=near';
+---
+
+<Layout
+	title="Contato - Guerova Marketing Digital"
+	description="Converse com especialistas em marketing digital — mande sua mensagem, solicite orçamento e transforme seus resultados."
+	canonicalPath="/contato/"
+>
+	<section class="contact-hero" aria-labelledby="contact-title">
+		<div class="site-container contact-grid">
+			<div>
+				<p class="eyebrow">Fale Conosco</p>
+				<h1 id="contact-title">Não deixe para a manhã o resultado que você pode ter hoje!</h1>
+				<p class="lead">
+					Fale com a nossa equipe e nós temos um projeto de marketing digital adequado para o seu negócio prosperar
+					ainda mais!
+				</p>
+			</div>
+			<article class="office" aria-labelledby="office-title">
+				<h2 id="office-title">Escritório Suzano</h2>
+				<address>
+					<p>{site.address}</p>
+					<p>
+						Telefones:
+						<a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">(11) 9.7349-6053</a>
+					</p>
+					<p>Funcionamento: Seg à Sex das 09h às 18h</p>
+				</address>
+				<SocialLinks />
+			</article>
+		</div>
+	</section>
+
+	<section class="map" aria-labelledby="map-title">
+		<div class="site-container">
+			<h2 id="map-title" class="sr-only">Localização do escritório em Suzano</h2>
+			<div class="map-frame">
+				<iframe
+					src={mapSrc}
+					title="Mapa do escritório da Guerova Marketing Digital em Suzano"
+					loading="lazy"
+					referrerpolicy="no-referrer-when-downgrade"
+					allowfullscreen
+				></iframe>
+			</div>
+		</div>
+	</section>
+
+	<FinalCta />
+</Layout>
+
+<style>
+	.contact-hero {
+		padding-block: var(--space-16);
+	}
+
+	.contact-grid {
+		display: grid;
+		gap: var(--space-10);
+		align-items: start;
+	}
+
+	h1 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.lead {
+		margin: 0;
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.office {
+		padding: var(--space-8);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+	}
+
+	.office h2 {
+		margin: 0 0 var(--space-5);
+		font-size: var(--text-xl);
+	}
+
+	address {
+		font-style: normal;
+		display: grid;
+		gap: var(--space-3);
+		margin: 0 0 var(--space-6);
+		color: var(--color-text);
+	}
+
+	address p {
+		margin: 0;
+	}
+
+	.map {
+		padding-bottom: var(--space-16);
+	}
+
+	.map-frame {
+		aspect-ratio: 16 / 9;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+	}
+
+	.map-frame iframe {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	@media (min-width: 64rem) {
+		.contact-grid {
+			grid-template-columns: 1.15fr 0.85fr;
+		}
+	}
+</style>

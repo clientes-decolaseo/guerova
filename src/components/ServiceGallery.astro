@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	title: string;
+	images: ImageMetadata[];
+}
+
+const { title, images } = Astro.props;
+---
+
+<section class="gallery" id="galeria" aria-labelledby="gallery-title">
+	<div class="site-container">
+		<h2 id="gallery-title">{title}</h2>
+		<ul class="grid">
+			{
+				images.map((image, index) => {
+					const id = `lightbox-${index + 1}`;
+					return (
+						<li>
+							<a href={`#${id}`} aria-label={`Ampliar imagem ${index + 1} da galeria`}>
+								<Image
+									src={image}
+									alt={`${title} — exemplo ${index + 1}`}
+									width={image.width}
+									height={image.height}
+									format="webp"
+									quality="mid"
+									loading="lazy"
+									sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+								/>
+							</a>
+							<div class="lightbox" id={id} role="dialog" aria-modal="true" aria-label={`Imagem ampliada ${index + 1}`}>
+								<a class="backdrop" href="#galeria" aria-label="Fechar imagem"></a>
+								<div class="frame">
+									<Image
+										src={image}
+										alt={`${title} — exemplo ${index + 1}`}
+										width={image.width}
+										height={image.height}
+										format="webp"
+										quality="mid"
+										loading="lazy"
+										sizes="90vw"
+									/>
+									<a class="close" href="#galeria" aria-label="Fechar">
+										×
+									</a>
+								</div>
+							</div>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.gallery {
+		padding-block: var(--space-16);
+		background: var(--color-surface-alt);
+	}
+
+	.gallery h2 {
+		margin: 0 0 var(--space-8);
+	}
+
+	.grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-4);
+		grid-template-columns: 1fr;
+	}
+
+	.grid a {
+		display: block;
+		border-radius: var(--radius-md);
+		overflow: hidden;
+	}
+
+	.grid :global(img) {
+		width: 100%;
+		height: auto;
+	}
+
+	.lightbox {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 80;
+		place-items: center;
+		padding: var(--space-6);
+	}
+
+	.lightbox:target {
+		display: grid;
+	}
+
+	.backdrop {
+		position: absolute;
+		inset: 0;
+		background: rgba(12, 6, 32, 0.88);
+	}
+
+	.frame {
+		position: relative;
+		z-index: 1;
+		width: min(100%, 64rem);
+	}
+
+	.frame :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-md);
+	}
+
+	.close {
+		position: absolute;
+		top: var(--space-3);
+		right: var(--space-3);
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 999px;
+		background: var(--color-primary);
+		color: var(--color-heading);
+		display: grid;
+		place-items: center;
+		font-size: 1.5rem;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	@media (min-width: 40rem) {
+		.grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

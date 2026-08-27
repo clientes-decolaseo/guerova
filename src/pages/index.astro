@@ -1,0 +1,825 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import NeedCard from '../components/NeedCard.astro';
+import PillarCard from '../components/PillarCard.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import WhatsAppCta from '../components/WhatsAppCta.astro';
+import FinalCta from '../components/FinalCta.astro';
+import VideoFacade from '../components/VideoFacade.astro';
+import hero1 from '../assets/home/hero-1.png';
+import hero2 from '../assets/home/hero-2.png';
+import metodologiaTrafego from '../assets/home/metodologia-trafego.png';
+import metodologiaRedes from '../assets/home/metodologia-redes.png';
+import metodologiaWebsite from '../assets/home/metodologia-website.png';
+import metodologiaIa from '../assets/home/metodologia-ia.png';
+import metodologiaSeo from '../assets/home/metodologia-seo.png';
+import metodologiaCursos from '../assets/home/metodologia-cursos.png';
+import bgPattern from '../assets/patterns/bg-pattern.png?url';
+import bgImg2 from '../assets/patterns/bg-img2.png?url';
+import bgImg3 from '../assets/patterns/bg-img3.png?url';
+import guerovaBg from '../assets/patterns/guerova-bg.png?url';
+import imacBenef from '../assets/home/imac-benef.png';
+import img1Benef from '../assets/home/img1-benef.png';
+import mobileApp from '../assets/home/mobile-app.png';
+import clientesPrint from '../assets/home/clientes-print.png';
+
+const diagnosticoHref = '/materiais/diagnostico-em-marketing-digital/';
+const googleReviewsHref =
+	'https://www.google.com/search?q=Rua+Abdo+Rachid%2C+160+Sala+04';
+
+const needs = [
+	{
+		title: 'Anunciar o seu negócio no Google ADS',
+		description:
+			'O Google Ads coloca sua empresa no topo das buscas, atraindo clientes segmentados, aumentando a visibilidade e gerando resultados rápidos e mensuráveis.',
+	},
+	{
+		title: 'Anunciar o seu negócios no Instagram ADS (Meta ADS)',
+		description:
+			'O Meta Ads conecta sua empresa diretamente ao público-alvo no Facebook e Instagram, impulsionando engajamento, visibilidade e conversões com alta precisão.',
+	},
+	{
+		title: 'Desenvolver o seu Website ou Landing Page',
+		description:
+			'Um website bem estruturado e uma página de vendas otimizada são essenciais para atrair clientes, aumentar conversões e potencializar os resultados do seu negócio online.',
+	},
+	{
+		title: 'Ter a sua empresa em 1º lugar no Google',
+		description:
+			'Estar em primeiro lugar no Google aumenta sua visibilidade, gera mais tráfego qualificado e potencializa as vendas, destacando sua empresa no mercado.',
+	},
+	{
+		title: 'Captar mais Leads Qualificados',
+		description:
+			'Gerar leads qualificados conecta sua empresa com potenciais clientes realmente interessados, aumentando as chances de conversão e impulsionando o crescimento do negócio.',
+	},
+	{
+		title: 'Iniciar ou aumentar suas Vendas On line',
+		description:
+			'Aumentar as vendas online exige estratégias eficazes de marketing digital, otimização de conversões e campanhas direcionadas, atraindo mais clientes e gerando resultados rápidos.',
+	},
+	{
+		title: 'Aumentar vendas do seu E-commerce',
+		description:
+			'Anunciar seu e-commerce aumenta a visibilidade, atrai clientes qualificados e gera mais vendas, posicionando sua loja online de forma estratégica no mercado digital.',
+	},
+	{
+		title: 'Fazer o Lançamento do seu Curso on line',
+		description:
+			'Criar um curso online expande sua expertise, gera receita recorrente e alcança um público maior, oferecendo flexibilidade e oportunidades de crescimento no mercado digital.',
+	},
+	{
+		title: 'Otimizar seus processos com Inteligência Artificial',
+		description:
+			'Uso da inteligência artificial para otimizar processos, como vendas e FAQ, garantindo que sua empresa esteja preparada para o futuro digital.',
+	},
+];
+
+const pillars = [
+	{
+		image: metodologiaTrafego,
+		title: 'Gestão de Tráfego Pago',
+		description:
+			'Campanhas estratégicas de Google ADs, Meta ADS, etc, que atraem clientes qualificados e aumentam suas vendas.',
+		href: '/servicos/gestao-de-trafego/',
+		linkLabel: 'saiba mais',
+	},
+	{
+		image: metodologiaRedes,
+		title: 'Gestão de Redes Sociais',
+		description: 'Conteúdos que fortalecem sua marca e geram engajamento real todos os dias.',
+		href: '/servicos/gestao-de-redes-sociais/',
+		linkLabel: 'Saiba Mais',
+	},
+	{
+		image: metodologiaWebsite,
+		title: 'Desenvolvimento de Websites/Página de Vendas',
+		description: 'Sites modernos, rápidos e otimizados para converter visitantes em clientes.',
+		href: '/servicos/desenvolvimento-de-website-e-pagina-de-vendas/',
+		linkLabel: 'Saiba Mais',
+	},
+	{
+		image: metodologiaIa,
+		title: 'Sistemas com Inteligência Artificial',
+		description: 'IA integrada para otimizar processos, prever resultados e escalar seu crescimento.',
+		href: '/servicos/sistemas-com-inteligencia-artificial-para-marketing-digital/',
+		linkLabel: 'Saiba Mais',
+	},
+	{
+		image: metodologiaSeo,
+		title: 'SEO (Search Engine Optimization)',
+		description: 'Técnicas avançadas para posicionar sua empresa no topo das buscas orgânicas.',
+		href: '/servicos/seo-search-engine-optimization/',
+		linkLabel: 'Saiba Mais',
+	},
+	{
+		image: metodologiaCursos,
+		title: 'Lançamento de Cursos On line',
+		description: 'Estratégias completas para criar, lançar e vender cursos digitais com alta conversão.',
+		href: '/servicos/lancamento-de-cursos-on-line/',
+		linkLabel: 'Saiba Mais',
+	},
+];
+
+const faqItems = [
+	{
+		question: 'O que a Guerova faz na área de Marketing Digital?',
+		answer:
+			'A Guerova oferece estratégias completas de <strong>marketing digital</strong>, unindo tráfego pago, conteúdo estratégico, análise de dados e inteligência artificial para ajudar empresas a atrair clientes qualificados, melhorar o posicionamento online e gerar resultados reais. Nosso foco é transformar presença digital em oportunidades de venda.',
+	},
+	{
+		question: 'Como a Guerova ajuda empresas que têm dificuldade em atrair clientes?',
+		answer:
+			'A maioria dos empresários sente dificuldade em gerar fluxo, leads qualificados e conversões. Por isso, criamos um método estratégico de <strong>atração e captação de clientes</strong> com campanhas otimizadas, produção de conteúdo e páginas de alta conversão, garantindo um crescimento sustentável.',
+	},
+	{
+		question: 'A Guerova atende empresas que têm pouco tempo para cuidar do marketing?',
+		answer:
+			'Sim. Nossa equipe cuida de toda a estrutura: <strong>planejamento, criação, estratégias, campanhas, conteúdo e relatórios</strong>, ideal para empresários que acumulam funções e não têm tempo para executar o marketing digital sozinhos',
+	},
+	{
+		question: 'Como a Guerova melhora a presença e o posicionamento digital de uma marca?',
+		answer:
+			'Trabalhamos com estratégias de <strong>posicionamento digital, branding, conteúdo e anúncios</strong>, garantindo que a empresa seja encontrada por clientes certos. Atualizamos identidade visual, perfil no Instagram, SEO e presença em múltiplos canais.',
+	},
+	{
+		question: 'A Guerova usa Inteligência Artificial nas estratégias de Marketing Digital?',
+		answer:
+			'Sim. Utilizamos IA para analisar dados, prever oportunidades, criar conteúdos mais eficientes, qualificar leads e melhorar a performance das campanhas. Isso reduz custos e aumenta o retorno sobre investimento.',
+	},
+	{
+		question: 'A Guerova cria conteúdo para empresas que não sabem o que postar?',
+		answer:
+			'Sim. Desenvolvemos <strong>conteúdos estratégicos</strong> para redes sociais, incluindo ideias, roteiros, posts, vídeos, copywriting e funis completos de relacionamento. Tudo pensado para transformar seguidores em clientes.',
+	},
+	{
+		question: 'A Guerova ajuda empresas com dificuldades em organizar seus processos de marketing?',
+		answer:
+			'Ajudamos desde o planejamento até a execução, criando <strong>processos claros, cronogramas mensais, métricas, relatórios e rotinas de marketing</strong>. Isso traz clareza e organização para donos de negócios que se sentem perdidos.',
+	},
+	{
+		question: 'A Guerova trabalha com tráfego pago?',
+		answer:
+			'Sim. Criamos estratégias profissionais de <strong>tráfego pago no Google Ads, Meta Ads e outras plataformas</strong>, totalmente focadas em resultados, redução de custos e atração de clientes qualificados.',
+	},
+	{
+		question: 'A Guerova é indicada para empresas pequenas ou iniciantes no marketing digital?',
+		answer:
+			'Sim. Muitas das empresas que atendemos têm pouca estrutura, pouco tempo ou pouca verba. Ajustamos o plano estratégico para a realidade de cada negócio, garantindo crescimento com responsabilidade e foco no que realmente dá resultado.',
+	},
+	{
+		question: 'O que diferencia a Guerova de outras agências de marketing digital?',
+		answer:
+			'Nossa abordagem é baseada em três pilares: <strong>estratégia profunda, clareza e performance</strong>. Entendemos as dores dos empresários, aplicamos inteligência artificial e trabalhamos com métricas reais para evitar desperdício de verba e maximizar resultados. Além disso, oferecemos um <strong>diagnóstico gratuito</strong> para identificar as maiores oportunidades antes de qualquer ação.',
+	},
+	{
+		question: 'Como funciona o Diagnóstico em Marketing Digital da Guerova?',
+		answer:
+			'O diagnóstico analisa sua presença digital, anúncios, conteúdo, posicionamento e oportunidades de crescimento. Ele mostra o que pode ser melhorado, onde sua verba pode estar sendo desperdiçada e quais ações trazem mais retorno.',
+	},
+	{
+		question: 'Em quanto tempo os resultados começam a aparecer?',
+		answer:
+			'Depende da maturidade digital da empresa, mas muitos clientes veem evolução nas primeiras semanas, principalmente em <strong>visibilidade, engajamento e qualificação de leads</strong>. Resultados sólidos acontecem com consistência e estratégia contínua.',
+	},
+	{
+		question: 'A Guerova ajuda a aumentar as vendas?',
+		answer:
+			'Sim. Nosso foco é transformar marketing em vendas por meio de <strong>funis de conversão, conteúdo estratégico, campanhas otimizadas e geração de oportunidades</strong>. Não entregamos apenas postagens — entregamos crescimento.',
+	},
+	{
+		question: 'A Guerova oferece suporte e acompanhamento?',
+		answer:
+			'Sim. Acompanhamos tudo de perto: métricas, campanhas, melhorias e ajustes. A ideia é que o empresário nunca mais se sinta perdido com o marketing digital.',
+	},
+	{
+		question: 'Onde a Guerova está localizada?',
+		answer:
+			'Estamos localizados em: Rua Abdo Rachid, 160 – Centro, Suzano – SP, 08674-050. Atendemos clientes em todo o Brasil.',
+	},
+	{
+		question: 'A Guerova desenvolve websites profissionais?',
+		answer:
+			'Sim. Criamos sites completos com <strong>SEO profissional</strong>, agente de atendimento integrado, copywriting estratégico e estrutura pensada para converter. Tudo otimizado para buscadores e IAs de pesquisa.',
+	},
+	{
+		question: 'A Guerova oferece algum aplicativo para acompanhamento dos resultados?',
+		answer:
+			'Sim. O cliente tem acesso a um <strong>aplicativo exclusivo</strong>, onde acompanha métricas, relatórios, campanhas, evolução de vendas e desempenho de marketing digital em tempo real.',
+	},
+	{
+		question: 'Quais são os dados de contato da Guerova?',
+		answer:
+			'Endereço: Rua Abdo Rachid, 160 - Sl 04 - Centro - Suzano - SP, 08674-050. Telefone: (11) 9.7349-6053. Funcionamento: Seg à Sex das 09h às 18h',
+	},
+];
+---
+
+<Layout
+	title="Guerova Marketing Digital | Marketing Digital em Suzano"
+	description="Estratégia, dados e IA para impulsionar resultados reais e gerar crescimento sustentável para empresas utilizando Marketing Digital."
+	canonicalPath="/"
+>
+	<section class="hero">
+		<div class="site-container hero-inner">
+			<p class="eyebrow">Marketing digital em Suzano</p>
+			<h1>Aumente suas Vendas com Marketing Digital focado em Resultados</h1>
+			<p class="hero-lead">
+				A Guerova existe para levar empresas ao próximo patamar através de marketing digital orientado a
+				dados, performance e inteligência artificial.
+			</p>
+			<div class="hero-media">
+				<div class="hero-logo-mobile block md:hidden">
+					<Image
+						src={hero1}
+						alt="Guerova Marketing Digital — anúncios e resultados"
+						width={842}
+						height={198}
+						format="webp"
+						quality="mid"
+						loading="eager"
+						fetchpriority="high"
+						sizes="(max-width: 767px) 100vw, 1px"
+					/>
+				</div>
+				<div class="hero-logo-desktop hidden md:block">
+					<Image
+						src={hero2}
+						alt="Guerova Marketing Digital — plataformas de anúncios"
+						width={1024}
+						height={46}
+						format="webp"
+						quality="mid"
+						loading="eager"
+						sizes="(min-width: 768px) min(36rem, 100vw), 1px"
+					/>
+				</div>
+			</div>
+			<div class="cta-row">
+				<WhatsAppCta label="Fale conosco" variant="primary" />
+				<a href={diagnosticoHref} class="btn-outline">Diagnóstico Gratuíto</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="method-call" style={`--deco-bg: url('${bgImg3}')`}>
+		<div class="site-container">
+			<div class="method-box method-call-inner">
+				<h2>Nosso método em Marketing Digital transforma o impossível em crescimento real.</h2>
+				<div class="method-video">
+					<VideoFacade
+						youtubeId="mM1UV1m5Yik"
+						title="Nosso método em Marketing Digital"
+						start={18}
+					/>
+				</div>
+				<div class="cta-row">
+					<WhatsAppCta label="Fale conosco" variant="primary" />
+					<a href={diagnosticoHref} class="btn-outline">Diagnóstico Gratuíto</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="needs" aria-labelledby="needs-title">
+		<div class="site-container">
+			<p class="eyebrow">Nós temos o que a sua empresa precisa</p>
+			<h2 id="needs-title">Somos uma Agência de Marketing Digital em Suzano para você que precisa…</h2>
+			<div class="needs-grid">
+				{needs.map((need) => <NeedCard title={need.title} description={need.description} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="pillars" aria-labelledby="pillars-title">
+		<div class="site-container">
+			<p class="eyebrow">Atrair, Converter e Escalar</p>
+			<h2 id="pillars-title">
+				Acelere Seu Crescimento com a Metodologia Guerova de Marketing Digital de Alta Performance
+			</h2>
+			<div class="pillars-grid">
+				{
+					pillars.map((pillar) => (
+						<PillarCard
+							image={pillar.image}
+							title={pillar.title}
+							description={pillar.description}
+							href={pillar.href}
+							linkLabel={pillar.linkLabel}
+						/>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section
+		class="quem-somos section-dark"
+		aria-labelledby="quem-somos-title"
+		style={`--quem-somos-bg: url('${guerovaBg}')`}
+	>
+		<div class="site-container quem-somos-inner">
+			<p class="eyebrow">Quem somos?</p>
+			<h2 id="quem-somos-title">Marketing Digital Feito Para Superar Limites</h2>
+			<p>
+				Nossa metodologia utiliza dados, IA e personalização total para gerar resultados que realmente
+				movimentam o faturamento do seu negócio.
+			</p>
+			<div class="cta-row">
+				<WhatsAppCta label="Fale conosco" variant="primary" />
+				<a href={diagnosticoHref} class="btn-outline">Diagnóstico Gratuíto</a>
+			</div>
+		</div>
+	</section>
+
+	<section
+		class="benefits"
+		aria-labelledby="benefits-title"
+		style={`--benefits-bg: url('${bgImg2}'); --card-pattern: url('${bgPattern}')`}
+	>
+		<div class="site-container">
+			<h3 id="benefits-title">Quais os benefícios da Metodologia Guerova de Marketing Digital em Suzano</h3>
+			<p class="lead">
+				Cada estratégia é personalizada, construída por especialistas e ajustada semanalmente. Unimos
+				tecnologia, análise profunda e foco total em vendas para acelerar resultados no marketing digital em
+				Suzano
+			</p>
+
+			<div class="benefit-block benefit-card-base">
+				<div>
+					<h4>Desenvolveremos sua base forte em marketing</h4>
+					<p>
+						Um projeto de marketing digital precisa de website, redess sociais, etc. E nossa equipe está
+						preparada para desenvolver de maneira profissional.
+					</p>
+					<a href="#">Saiba Mais</a>
+				</div>
+				<div class="benefit-media">
+					<Image
+						src={imacBenef}
+						alt="Computador exibindo painel de marketing digital da Guerova"
+						width={750}
+						height={627}
+						format="webp"
+						quality="mid"
+						loading="lazy"
+						sizes="(min-width: 64rem) 360px, 100vw"
+					/>
+					<Image
+						src={img1Benef}
+						alt="Resultados e métricas de campanhas de marketing digital"
+						width={1000}
+						height={934}
+						format="webp"
+						quality="mid"
+						loading="lazy"
+						sizes="(min-width: 64rem) 280px, 70vw"
+					/>
+				</div>
+			</div>
+
+			<div class="benefit-stats">
+				<div>
+					<h4>Marketing de Performance</h4>
+					<p>Trazemos o melhor das ferramentas como Meta ADS, Google ADS para gerar resultados para sua empresa.</p>
+				</div>
+				<div class="stat">
+					<p class="stat-value">4.7+</p>
+					<p class="stat-label">Avaliações do cliente</p>
+					<p>Serviços de marketing bem avaliados no Google</p>
+				</div>
+			</div>
+
+			<div class="benefit-block reverse benefit-card-app">
+				<div>
+					<h4>App Gurova para acompanhar seus resultados</h4>
+					<p>Nossos clientes possuem um app personalizado para ver seus resultados diariamente</p>
+					<a href="#">Saiba mais</a>
+				</div>
+				<div class="app-media">
+					<Image
+						src={mobileApp}
+						alt="Aplicativo Gurova para acompanhamento de resultados de marketing"
+						width={500}
+						height={500}
+						format="webp"
+						quality="mid"
+						loading="lazy"
+						sizes="(min-width: 64rem) 320px, 70vw"
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="ia" aria-labelledby="ia-title">
+		<div class="site-container ia-grid">
+			<div>
+				<h3 id="ia-title">Marketing Digital + Inteligência Artificial</h3>
+				<p>
+					Utilizamos a Inteligência Artificial em todas as etapas dos projetos de marketing para otimizar os
+					resultados com rapidez e eficiência
+				</p>
+				<a href="#">Saiba Mais</a>
+			</div>
+			<Image
+				src={hero1}
+				alt="Inteligência artificial aplicada ao marketing digital da Guerova"
+				width={842}
+				height={198}
+				format="webp"
+				quality="mid"
+				loading="lazy"
+				sizes="(min-width: 64rem) 480px, 100vw"
+			/>
+		</div>
+	</section>
+
+	<section class="testimonials" aria-labelledby="testimonials-title">
+		<div class="site-container">
+			<p class="eyebrow">Depoimentos de empresas</p>
+			<h2 id="testimonials-title">O que dizem nossos clientes?</h2>
+			<p class="lead">Já atendemos mais de 500 clientes dentro e fora do Brasil!</p>
+			<a
+				class="reviews-link"
+				href={googleReviewsHref}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="Ver avaliações da Guerova no Google"
+			>
+				<Image
+					src={clientesPrint}
+					alt="Depoimentos e avaliações de clientes da Guerova Marketing Digital no Google"
+					width={1024}
+					height={576}
+					format="webp"
+					quality="mid"
+					loading="lazy"
+					sizes="(min-width: 64rem) 960px, 100vw"
+				/>
+			</a>
+		</div>
+	</section>
+
+	<section class="faq-section" aria-labelledby="faq-title" style={`--deco-bg: url('${bgImg3}')`}>
+		<div class="site-container">
+			<p class="eyebrow">não fique com dúvidas</p>
+			<h2 id="faq-title">Dúvidas Frequentes</h2>
+			<p class="lead">
+				Quer contratar o metodo Guerova de Marketing Digital e ainda está com dúvidas? Então veja as principais.
+			</p>
+			<div class="faq-box">
+				<FaqAccordion items={faqItems} />
+			</div>
+		</div>
+	</section>
+
+	<FinalCta />
+</Layout>
+
+<style>
+	.hero,
+	.method-call,
+	.needs,
+	.pillars,
+	.benefits,
+	.ia,
+	.testimonials,
+	.faq-section {
+		padding-block: var(--space-16);
+	}
+
+	.hero {
+		background: var(--color-surface-alt);
+	}
+
+	.hero-inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: var(--space-6);
+	}
+
+	.hero-inner .eyebrow,
+	.hero-inner h1 {
+		margin: 0;
+	}
+
+	.hero-lead {
+		margin: 0;
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.hero-media {
+		width: 100%;
+		max-width: 36rem;
+		margin-inline: auto;
+	}
+
+	.hero-logo-desktop {
+		display: none;
+	}
+
+	@media (min-width: 48rem) {
+		.hero-logo-mobile {
+			display: none;
+		}
+
+		.hero-logo-desktop {
+			display: block;
+		}
+	}
+
+	.hero .cta-row {
+		justify-content: center;
+	}
+
+	.ia-grid,
+	.benefit-block,
+	.benefit-stats {
+		display: grid;
+		gap: var(--space-10);
+		align-items: center;
+	}
+
+	.method-call p,
+	.quem-somos p,
+	.lead,
+	.ia p,
+	.benefits .lead {
+		color: var(--color-text);
+		max-width: 46rem;
+	}
+
+	.needs h2,
+	.pillars h2,
+	.testimonials h2,
+	.faq-section h2 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.hero-media :global(img),
+	.ia :global(img),
+	.reviews-link :global(img),
+	.app-media :global(img) {
+		width: 100%;
+		height: auto;
+	}
+
+	.method-call-inner {
+		text-align: center;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-6);
+	}
+
+	.method-box {
+		padding: var(--space-10);
+		border: 1px solid #241a30;
+		border-radius: var(--radius-lg);
+		background-color: #2b2338;
+		background-image:
+			var(--deco-bg),
+			linear-gradient(180deg, #2b2338 0%, #0a0118 100%);
+		background-size: contain, auto;
+		background-position: center, center;
+		background-repeat: no-repeat, no-repeat;
+	}
+
+	.method-call h2 {
+		margin: 0;
+		max-width: 22ch;
+	}
+
+	.method-video {
+		width: 100%;
+		max-width: 48rem;
+	}
+
+	.method-video :global(.video-facade) {
+		margin: 0;
+	}
+
+	.needs {
+		background: var(--color-surface-alt);
+	}
+
+	.needs-grid,
+	.pillars-grid {
+		display: grid;
+		gap: var(--space-6);
+		margin-top: var(--space-10);
+	}
+
+	.quem-somos {
+		position: relative;
+		isolation: isolate;
+		min-height: 28rem;
+		display: grid;
+		align-items: center;
+		padding-block: var(--space-16);
+		background-color: #18023a;
+		background-image: var(--quem-somos-bg);
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	.quem-somos::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background-color: #18023a;
+		opacity: 0.87;
+	}
+
+	.quem-somos-inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: var(--space-5);
+		max-width: 40rem;
+	}
+
+	.quem-somos p {
+		color: #d7deee;
+		margin: 0;
+	}
+
+	.benefits {
+		background-color: #0f0520;
+		background-image:
+			radial-gradient(at top center, rgba(15, 5, 32, 0.5) 0%, #0f0520 85%), var(--benefits-bg);
+		background-position: top center, top center;
+		background-repeat: no-repeat, no-repeat;
+		background-size: auto, auto;
+	}
+
+	.benefits h3,
+	.benefits h4,
+	.ia h3 {
+		margin: 0 0 var(--space-4);
+	}
+
+	.benefit-card-base,
+	.benefit-card-app,
+	.stat {
+		padding: var(--space-8);
+		border-radius: var(--radius-lg);
+	}
+
+	.benefit-card-base {
+		background-image: radial-gradient(at top left, #0f0520 0%, #18023a 100%);
+	}
+
+	.benefit-card-app {
+		background-color: #18023a;
+		background-image:
+			radial-gradient(at top left, rgba(43, 35, 56, 0.5) 0%, #0a0316 100%), var(--card-pattern);
+		background-size: auto, 50px auto;
+		background-repeat: no-repeat, repeat;
+	}
+
+	.benefit-media {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: var(--space-4);
+		align-items: end;
+	}
+
+	.benefit-media :global(img) {
+		width: 100%;
+		height: auto;
+	}
+
+	.benefit-stats {
+		margin-block: var(--space-12);
+	}
+
+	.stat {
+		background-color: #2b2338;
+	}
+
+	.stat-value {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: var(--text-5xl);
+		font-weight: 700;
+		line-height: 1;
+		color: var(--color-heading);
+	}
+
+	.stat-label {
+		margin: var(--space-2) 0;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		color: var(--color-heading);
+	}
+
+	.app-media {
+		max-width: 20rem;
+		justify-self: center;
+	}
+
+	.benefits a,
+	.ia a {
+		display: inline-block;
+		margin-top: var(--space-4);
+		font-weight: 600;
+		color: var(--color-primary);
+		text-decoration: none;
+	}
+
+	.benefits a:hover,
+	.ia a:hover {
+		text-decoration: underline;
+	}
+
+	.ia {
+		background: transparent;
+	}
+
+	.ia-grid {
+		padding: var(--space-8);
+		border-radius: var(--radius-lg);
+		background-image: linear-gradient(135deg, #b47cfd 0%, #18023a 100%);
+	}
+
+	.ia-grid p,
+	.ia-grid a {
+		color: #ffffff;
+	}
+
+	.ia :global(img) {
+		padding: var(--space-6);
+		border-radius: var(--radius-lg);
+	}
+
+	.reviews-link {
+		display: block;
+		width: 100%;
+		max-width: 50rem; /* 800px — largura original da prova social */
+		margin-top: var(--space-8);
+		margin-inline: auto;
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		box-shadow: 0 16px 40px color-mix(in srgb, var(--color-primary) 12%, transparent);
+	}
+
+	.faq-section {
+		background: var(--color-bg);
+	}
+
+	.faq-section .lead {
+		margin-bottom: var(--space-8);
+	}
+
+	.faq-box {
+		padding: var(--space-6);
+		border: 1px solid #241a30;
+		border-radius: var(--radius-lg);
+		background-color: #2b2338;
+		background-image:
+			var(--deco-bg),
+			linear-gradient(180deg, #2b2338 0%, #0a0118 100%);
+		background-size: contain, auto;
+		background-position: center, center;
+		background-repeat: no-repeat, no-repeat;
+	}
+
+	.faq-box :global(.faq-item) {
+		background: transparent;
+	}
+
+	@media (min-width: 64rem) {
+		.ia-grid,
+		.benefit-block,
+		.benefit-stats {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.benefit-block.reverse {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.benefit-block.reverse > :first-child {
+			order: 1;
+		}
+
+		.needs-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.pillars-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.method-call h2 {
+			max-width: 28ch;
+		}
+	}
+</style>

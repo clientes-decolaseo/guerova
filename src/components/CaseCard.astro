@@ -1,0 +1,62 @@
+---
+interface Props {
+	clientName: string;
+	segment: string;
+	stat: string;
+	href: string;
+}
+
+const { clientName, segment, stat, href } = Astro.props;
+---
+
+<article class="card">
+	<p class="segment">{segment}</p>
+	<h2>{clientName}</h2>
+	<p class="stat">{stat}</p>
+	<a href={href} aria-label={`Ver case de ${clientName}`}>Ver case</a>
+</article>
+
+<style>
+	.card {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		height: 100%;
+	}
+
+	.segment {
+		margin: 0;
+		font-size: var(--text-sm);
+		font-family: var(--font-heading);
+		font-weight: 600;
+		color: var(--color-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: var(--text-xl);
+	}
+
+	.stat {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		color: var(--color-heading);
+	}
+
+	a {
+		margin-top: auto;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		color: var(--color-primary);
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+</style>

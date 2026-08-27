@@ -1,0 +1,71 @@
+---
+interface Result {
+	stat: string;
+	description: string;
+}
+
+interface Props {
+	results: Result[];
+}
+
+const { results } = Astro.props;
+---
+
+<section class="results" aria-labelledby="results-title">
+	<div class="site-container">
+		<h2 id="results-title">Resultados alcançados</h2>
+		<ul>
+			{
+				results.map((result) => (
+					<li>
+						<p class="stat">{result.stat}</p>
+						<p>{result.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.results {
+		padding-block: var(--space-16);
+	}
+
+	h2 {
+		margin: 0 0 var(--space-10);
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	li {
+		padding: var(--space-6);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		border-top: 4px solid var(--color-primary);
+	}
+
+	.stat {
+		margin: 0 0 var(--space-3);
+		font-weight: 700;
+		font-size: var(--text-lg);
+		color: var(--color-primary);
+	}
+
+	li p:last-child {
+		margin: 0;
+		color: var(--color-text);
+	}
+
+	@media (min-width: 48rem) {
+		ul {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

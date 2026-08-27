@@ -1,0 +1,62 @@
+---
+import WhatsAppCta from './WhatsAppCta.astro';
+import bgPattern from '../assets/patterns/bg-pattern.png?url';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<div class="need-card-wrap" style={`--need-pattern: url('${bgPattern}')`}>
+	<article class="need-card">
+		<h3>{title}</h3>
+		<p>{description}</p>
+		<WhatsAppCta label="Fale conosco" variant="primary" size="sm" />
+	</article>
+</div>
+
+<style>
+	.need-card-wrap {
+		height: 100%;
+		padding: 6px;
+		border: 1px solid rgba(255, 255, 255, 0.17);
+		border-radius: 21px;
+		transition:
+			border-color 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	.need-card-wrap:hover {
+		border-color: var(--color-accent-vivid);
+		box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
+	}
+
+	.need-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		height: 100%;
+		padding: var(--space-6);
+		border-radius: 10px;
+		background-color: #2b2338;
+		background-image:
+			linear-gradient(215deg, rgba(43, 35, 56, 0.5) 0%, #2b2338 65%), var(--need-pattern);
+		background-size: auto, 50px auto;
+		background-repeat: no-repeat, repeat;
+	}
+
+	.need-card h3 {
+		margin: 0;
+		font-size: var(--text-lg);
+	}
+
+	.need-card p {
+		margin: 0;
+		flex: 1;
+		color: var(--color-text);
+		font-size: var(--text-sm);
+	}
+</style>

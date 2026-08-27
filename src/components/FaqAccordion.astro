@@ -1,0 +1,96 @@
+---
+function stripHtml(value: string) {
+	return value.replace(/<[^>]+>/g, '');
+}
+
+interface FaqItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	items: FaqItem[];
+}
+
+const { items } = Astro.props;
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: items.map((item) => ({
+		'@type': 'Question',
+		name: item.question,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: stripHtml(item.answer),
+		},
+	})),
+};
+---
+
+<section class="faq" aria-label="Perguntas frequentes">
+	{
+		items.map((item) => (
+			<details class="faq-item">
+				<summary>{item.question}</summary>
+				<p set:html={item.answer} />
+			</details>
+		))
+	}
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<style>
+	.faq {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.faq-item {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface-alt);
+		padding: 0 var(--space-5);
+	}
+
+	.faq-item summary {
+		cursor: pointer;
+		list-style: none;
+		padding: var(--space-4) 0;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		color: var(--color-heading);
+		position: relative;
+		padding-right: var(--space-8);
+	}
+
+	.faq-item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-item summary::after {
+		content: '+';
+		position: absolute;
+		right: 0;
+		top: 50%;
+		transform: translateY(-50%);
+		color: var(--color-primary);
+		font-size: var(--text-xl);
+		font-weight: 500;
+	}
+
+	.faq-item[open] summary::after {
+		content: '–';
+	}
+
+	.faq-item p {
+		margin: 0;
+		padding-bottom: var(--space-5);
+		color: var(--color-text);
+	}
+
+	.faq-item :global(strong) {
+		font-weight: 600;
+	}
+</style>
