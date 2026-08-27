@@ -15,6 +15,8 @@
 	--color-surface-alt-2: #18023a;
 	--color-bg-deep: #0a0316;
 	--color-primary: #6558b1;
+	--color-primary-text: #7F74BE; /* variante clara do --color-primary (#6558B1), uso exclusivo em texto legível — contraste 4.99:1 contra --color-bg, WCAG AA compliant */
+	--color-primary-text-on-surface: #948BCC; /* mesma família, um passo mais clara — 4.87:1 contra --color-surface (#2B2338), WCAG AA para links nos cards */
 	--color-accent-vivid: #b47cfd;
 	--color-accent-pink: #ff7fc2;
 	--color-text: #9b96b0;
@@ -218,7 +220,7 @@ h3 {
 	font-weight: 600;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	color: var(--color-primary);
+	color: var(--color-primary-text);
 }
 
 .cta-row {
@@ -321,5 +323,5 @@ h3 {
 }
 
 .section-dark .eyebrow {
-	color: var(--color-primary);
+	color: var(--color-primary-text);
 }

@@ -8,26 +8,29 @@ interface Props {
 
 const { youtubeId, title, aspectRatio = '16:9', start = 0 } = Astro.props;
 const facadeId = `video-facade-${youtubeId}`;
+const thumbnailSd = `https://i.ytimg.com/vi/${youtubeId}/sddefault.jpg`;
 const thumbnailHq = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
-const thumbnailMax = `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
+const thumbnailMq = `https://i.ytimg.com/vi/${youtubeId}/mqdefault.jpg`;
 const isShort = aspectRatio === '9:16';
-const thumbnail = isShort ? thumbnailHq : thumbnailMax;
+const thumbnail = thumbnailSd;
 ---
 
 <div
 	id={facadeId}
 	class:list={['video-facade', isShort && 'is-short']}
-	style={`--video-thumb: url('${thumbnailHq}')`}
+	style={`--video-thumb: url('${thumbnailSd}')`}
 >
 	<button type="button" data-video-play aria-label={`Reproduzir vídeo: ${title}`}>
 		<img
 			src={thumbnail}
 			alt={`Prévia do vídeo: ${title}`}
-			width={isShort ? 480 : 1280}
-			height={isShort ? 360 : 720}
+			width={640}
+			height={480}
 			loading="lazy"
 			decoding="async"
-			onerror={`this.onerror=null;this.src='${thumbnailHq}'`}
+			data-fallback-hq={thumbnailHq}
+			data-fallback-mq={thumbnailMq}
+			onerror="if(!this.dataset.fb){this.dataset.fb='hq';this.src=this.dataset.fallbackHq}else if(this.dataset.fb==='hq'){this.dataset.fb='mq';this.src=this.dataset.fallbackMq}else{this.onerror=null}"
 		/>
 		<span class="play" aria-hidden="true">
 			<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">

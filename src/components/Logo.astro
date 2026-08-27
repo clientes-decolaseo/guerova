@@ -20,20 +20,22 @@ const isFooter = variant === 'footer';
 			<Image
 				src={brandLogo}
 				alt=""
-				width={542}
-				height={144}
+				width={264}
+				height={70}
+				densities={[1, 2]}
 				format="webp"
-				quality="max"
+				quality="high"
 				loading="lazy"
 			/>
 		) : (
 			<Image
 				src={brandLogo}
 				alt=""
-				width={332}
-				height={88}
+				width={166}
+				height={44}
+				densities={[1, 2]}
 				format="webp"
-				quality="max"
+				quality="high"
 				loading="eager"
 				fetchpriority="high"
 			/>

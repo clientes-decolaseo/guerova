@@ -1,6 +1,5 @@
 ---
 import WhatsAppCta from './WhatsAppCta.astro';
-import guerovaBg from '../assets/patterns/guerova-bg.png?url';
 
 interface Props {
 	title?: string;
@@ -13,6 +12,8 @@ const {
 	lead = 'Saia do convencional, e venha fazer o Marketing que Supera!',
 	note = 'Guerova Marketing Digital em Suzano',
 } = Astro.props;
+
+const guerovaBg = '/images/guerova-bg-optimized.webp';
 ---
 
 <section

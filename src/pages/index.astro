@@ -18,13 +18,13 @@ import metodologiaCursos from '../assets/home/metodologia-cursos.png';
 import bgPattern from '../assets/patterns/bg-pattern.png?url';
 import bgImg2 from '../assets/patterns/bg-img2.png?url';
 import bgImg3 from '../assets/patterns/bg-img3.png?url';
-import guerovaBg from '../assets/patterns/guerova-bg.png?url';
 import imacBenef from '../assets/home/imac-benef.png';
 import img1Benef from '../assets/home/img1-benef.png';
 import mobileApp from '../assets/home/mobile-app.png';
 import clientesPrint from '../assets/home/clientes-print.png';
 
 const diagnosticoHref = '/materiais/diagnostico-em-marketing-digital/';
+const quemSomosBg = '/images/guerova-bg-optimized.webp';
 const googleReviewsHref =
 	'https://www.google.com/search?q=Rua+Abdo+Rachid%2C+160+Sala+04';
 
@@ -236,11 +236,12 @@ const faqItems = [
 						alt="Guerova Marketing Digital — anúncios e resultados"
 						width={842}
 						height={198}
+						widths={[546, 842]}
 						format="webp"
 						quality="mid"
 						loading="eager"
 						fetchpriority="high"
-						sizes="(max-width: 767px) 100vw, 1px"
+						sizes="(max-width: 767px) calc(100vw - 6.25rem), 1px"
 					/>
 				</div>
 				<div class="hero-logo-desktop hidden md:block">
@@ -317,7 +318,7 @@ const faqItems = [
 	<section
 		class="quem-somos section-dark"
 		aria-labelledby="quem-somos-title"
-		style={`--quem-somos-bg: url('${guerovaBg}')`}
+		style={`--quem-somos-bg: url('${quemSomosBg}')`}
 	>
 		<div class="site-container quem-somos-inner">
 			<p class="eyebrow">Quem somos?</p>
@@ -423,16 +424,17 @@ const faqItems = [
 				</p>
 				<a href="#">Saiba Mais</a>
 			</div>
-			<Image
-				src={hero1}
-				alt="Inteligência artificial aplicada ao marketing digital da Guerova"
-				width={842}
-				height={198}
-				format="webp"
-				quality="mid"
-				loading="lazy"
-				sizes="(min-width: 64rem) 480px, 100vw"
-			/>
+				<Image
+					src={hero1}
+					alt="Inteligência artificial aplicada ao marketing digital da Guerova"
+					width={842}
+					height={198}
+					widths={[480, 842]}
+					format="webp"
+					quality="mid"
+					loading="lazy"
+					sizes="(min-width: 64rem) 480px, 100vw"
+				/>
 		</div>
 	</section>
 

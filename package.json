@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/generate-llms-txt.mjs",
+    "prebuild": "node scripts/optimize-bg-images.mjs --write && node scripts/generate-llms-txt.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate:llms": "node scripts/generate-llms-txt.mjs"
+    "generate:llms": "node scripts/generate-llms-txt.mjs",
+    "optimize:bg": "node scripts/optimize-bg-images.mjs --write"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.5",
