@@ -47,7 +47,17 @@ const blogSchema = {
 };
 ---
 
-<Layout title={post.data.title} description={post.data.description} canonicalPath={`/blog/${post.data.slug}/`}>
+<Layout
+	title={post.data.title}
+	description={post.data.description}
+	canonicalPath={`/blog/${post.data.slug}/`}
+	ogType="article"
+	publishedTime={post.data.pubDate.toISOString()}
+	ogImage={post.data.heroImage?.src}
+	ogImageAlt={post.data.heroImage ? post.data.title : undefined}
+	ogImageWidth={post.data.heroImage?.width}
+	ogImageHeight={post.data.heroImage?.height}
+>
 	<script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
 	<BlogPostHeader
 		title={post.data.title}

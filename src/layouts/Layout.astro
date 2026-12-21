@@ -11,11 +11,29 @@ interface Props {
 	title: string;
 	description: string;
 	ogImage?: string;
+	ogImageAlt?: string;
+	ogImageWidth?: number;
+	ogImageHeight?: number;
+	ogType?: 'website' | 'article';
+	publishedTime?: string;
+	robots?: string;
 	canonicalPath: string;
 	standalone?: boolean;
 }
 
-const { title, description, ogImage, canonicalPath, standalone = false } = Astro.props;
+const {
+	title,
+	description,
+	ogImage,
+	ogImageAlt,
+	ogImageWidth,
+	ogImageHeight,
+	ogType,
+	publishedTime,
+	robots,
+	canonicalPath,
+	standalone = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -40,7 +58,18 @@ const { title, description, ogImage, canonicalPath, standalone = false } = Astro
 			type="font/woff2"
 			crossorigin="anonymous"
 		/>
-		<SeoMeta title={title} description={description} ogImage={ogImage} canonicalPath={canonicalPath} />
+		<SeoMeta
+			title={title}
+			description={description}
+			ogImage={ogImage}
+			ogImageAlt={ogImageAlt}
+			ogImageWidth={ogImageWidth}
+			ogImageHeight={ogImageHeight}
+			ogType={ogType}
+			publishedTime={publishedTime}
+			robots={robots}
+			canonicalPath={canonicalPath}
+		/>
 	</head>
 	<body class:list={[standalone && 'layout-standalone']}>
 		<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>

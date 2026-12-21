@@ -34,7 +34,8 @@ function parseFrontmatter(raw) {
 
 async function loadJsonCollection(dir) {
 	const abs = path.join(rootDir, dir);
-	const files = (await readdir(abs)).filter((name) => name.endsWith('.json'));
+	// Ordenação estável: readdir não garante ordem entre máquinas/filesystems.
+	const files = (await readdir(abs)).filter((name) => name.endsWith('.json')).sort();
 	const items = [];
 
 	for (const file of files) {
@@ -43,14 +44,16 @@ async function loadJsonCollection(dir) {
 		items.push(data);
 	}
 
-	return items;
+	return items.sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
 }
 
 async function loadPosts() {
 	const abs = path.join(rootDir, 'src/content/blog');
 	let files = [];
 	try {
-		files = (await readdir(abs)).filter((name) => name.endsWith('.md') || name.endsWith('.mdx'));
+		files = (await readdir(abs))
+			.filter((name) => name.endsWith('.md') || name.endsWith('.mdx'))
+			.sort();
 	} catch {
 		return [];
 	}
@@ -69,7 +72,10 @@ async function loadPosts() {
 		});
 	}
 
-	return posts.sort((a, b) => b.pubDate - a.pubDate);
+	// Data desc; desempate por slug para a saída ser idêntica em qualquer máquina.
+	return posts.sort(
+		(a, b) => b.pubDate - a.pubDate || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0),
+	);
 }
 
 async function main() {
