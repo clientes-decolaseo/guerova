@@ -18,7 +18,11 @@ const canonicalPath = page.currentPage === 1 ? '/blog/' : `/blog/${page.currentP
 
 <Layout
 	title={page.currentPage === 1 ? 'Blog Guerova' : `Blog Guerova — página ${page.currentPage}`}
-	description="Os melhores conteúdos sobre Marketing Digital para a sua empresa vender mais e se manter informada"
+	description={
+		page.currentPage === 1
+			? 'Os melhores conteúdos sobre Marketing Digital para a sua empresa vender mais e se manter informada'
+			: `Conteúdos sobre Marketing Digital da Guerova — página ${page.currentPage} de ${page.lastPage} do blog, para a sua empresa vender mais e se manter informada.`
+	}
 	canonicalPath={canonicalPath}
 >
 	<section class="listing">

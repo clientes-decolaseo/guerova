@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppCta from '../components/WhatsAppCta.astro';
+---
+
+<Layout
+	title="Página não encontrada - Guerova Marketing Digital"
+	description="A página que você procura não existe ou foi movida. Volte para a home, conheça os serviços e cases da Guerova ou fale com a equipe pelo WhatsApp."
+	canonicalPath="/404/"
+	robots="noindex, follow"
+>
+	<section class="not-found">
+		<div class="site-container">
+			<p class="eyebrow">Erro 404</p>
+			<h1>Página não encontrada</h1>
+			<p class="lead">
+				A página que você procura não existe ou foi movida na atualização do nosso site. Use os
+				links abaixo para continuar navegando ou fale com a nossa equipe.
+			</p>
+			<nav class="links" aria-label="Links de recuperação">
+				<a href="/">Página inicial</a>
+				<a href="/servicos/">Serviços</a>
+				<a href="/cases/">Cases</a>
+				<a href="/blog/">Blog</a>
+				<a href="/contato/">Contato</a>
+			</nav>
+			<div class="cta-row">
+				<WhatsAppCta label="Fale conosco" variant="primary" />
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.not-found {
+		padding-block: var(--space-16);
+	}
+
+	h1 {
+		margin: 0 0 var(--space-5);
+	}
+
+	.lead {
+		margin: 0;
+		max-width: 46rem;
+		color: var(--color-text);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3) var(--space-6);
+		margin-top: var(--space-10);
+	}
+
+	.links a {
+		font-weight: 600;
+		color: var(--color-primary-text);
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		text-decoration: underline;
+	}
+
+	.cta-row {
+		margin-top: var(--space-10);
+	}
+</style>

@@ -47,8 +47,6 @@
 /marketing-digital-com-inteligencia-artificial-para-clinicas /blog/marketing-digital-com-inteligencia-artificial-para-clinicas/ 301
 /marketing-digital-e-vendas/ /blog/marketing-digital-e-vendas/ 301
 /marketing-digital-e-vendas /blog/marketing-digital-e-vendas/ 301
-/marketing-digital-em-suzano-estrategia-guiada-por-dados/ /blog/marketing-digital-em-suzano-estrategia-guiada-por-dados/ 301
-/marketing-digital-em-suzano-estrategia-guiada-por-dados /blog/marketing-digital-em-suzano-estrategia-guiada-por-dados/ 301
 /marketing-digital-vs-growth-hacking-qual-e-a-melhor-estrategia-para-vendas/ /blog/marketing-digital-vs-growth-hacking-qual-e-a-melhor-estrategia-para-vendas/ 301
 /marketing-digital-vs-growth-hacking-qual-e-a-melhor-estrategia-para-vendas /blog/marketing-digital-vs-growth-hacking-qual-e-a-melhor-estrategia-para-vendas/ 301
 /melhores-livros-de-marketing-e-vendas/ /blog/melhores-livros-de-marketing-e-vendas/ 301
@@ -75,3 +73,75 @@
 /trend-da-arquibancada-como-criar-videos-realistas-na-copa-do-mundo-com-ia /blog/trend-da-arquibancada-como-criar-videos-realistas-na-copa-do-mundo-com-ia/ 301
 /voce-faz-site/ /blog/voce-faz-site/ 301
 /voce-faz-site /blog/voce-faz-site/ 301
+
+# Legados em 404 no Search Console (leitura de 2026-12-21) com equivalente real no site atual.
+# Legado sem equivalente não entra aqui: fica em 404 próprio. Mapeamento: pr1-redirect-map.md (auditoria).
+/blog/como-criar-uma-loja-virtual/ /blog/as-principais-ferramentas-para-criar-a-sua-loja-virtual-ecommerce/ 301
+/blog/como-criar-uma-loja-virtual /blog/as-principais-ferramentas-para-criar-a-sua-loja-virtual-ecommerce/ 301
+/blog/marketing-para-ecommerce/ /cases/marketing-para-ecommerce-loja-virtual/ 301
+/blog/marketing-para-ecommerce /cases/marketing-para-ecommerce-loja-virtual/ 301
+/blog/seo-para-pequenas-empresas/ /servicos/seo-search-engine-optimization/ 301
+/blog/seo-para-pequenas-empresas /servicos/seo-search-engine-optimization/ 301
+/blog/como-anunciar-no-instagram/ /blog/o-que-e-trafego-pago-no-instagram/ 301
+/blog/como-anunciar-no-instagram /blog/o-que-e-trafego-pago-no-instagram/ 301
+/blog/trafego-pago-vs-organico/ /blog/trafego-pago-e-trafego-organico/ 301
+/blog/trafego-pago-vs-organico /blog/trafego-pago-e-trafego-organico/ 301
+/blog/redes-sociais-para-empresas/ /servicos/gestao-de-redes-sociais/ 301
+/blog/redes-sociais-para-empresas /servicos/gestao-de-redes-sociais/ 301
+/servicos/gestao-de-trafego-pago/ /servicos/gestao-de-trafego/ 301
+/servicos/gestao-de-trafego-pago /servicos/gestao-de-trafego/ 301
+/servicos/criacao-de-sites/ /servicos/desenvolvimento-de-website-e-pagina-de-vendas/ 301
+/servicos/criacao-de-sites /servicos/desenvolvimento-de-website-e-pagina-de-vendas/ 301
+/blog/marketing-para-advogados/ /cases/marketing-para-advogados/ 301
+/blog/marketing-para-advogados /cases/marketing-para-advogados/ 301
+/blog/marketing-para-dentistas/ /cases/marketing-para-clinicas-odontologicas/ 301
+/blog/marketing-para-dentistas /cases/marketing-para-clinicas-odontologicas/ 301
+/blog/marketing-para-escolas/ /cases/marketing-para-escolas/ 301
+/blog/marketing-para-escolas /cases/marketing-para-escolas/ 301
+/blog/marketing-para-academias/ /cases/marketing-para-academias/ 301
+/blog/marketing-para-academias /cases/marketing-para-academias/ 301
+/blog/marketing-digital-para-contabilidade/ /cases/marketing-para-escritorio-de-contabilidade/ 301
+/blog/marketing-digital-para-contabilidade /cases/marketing-para-escritorio-de-contabilidade/ 301
+/blog/diagnostico-de-marketing-digital/ /materiais/diagnostico-em-marketing-digital/ 301
+/blog/diagnostico-de-marketing-digital /materiais/diagnostico-em-marketing-digital/ 301
+
+# Listas completas do Search Console (2026-12-21, 04-gsc-listas.md): 16 em 404 + slugs legados
+# de servico na raiz ainda com impressoes/cliques + slugs reais detectados com equivalente.
+# Todos verificados 404 ao vivo (curl sem seguir redirect) antes da regra.
+# Legado sem equivalente real nao entra: fica em 404 proprio. Mapa: pr1-redirect-map.md (auditoria).
+/blog/gestao-de-midias-sociais/ /servicos/gestao-de-redes-sociais/ 301
+/blog/gestao-de-midias-sociais /servicos/gestao-de-redes-sociais/ 301
+/blog/lancamento-de-infoprodutos/ /servicos/lancamento-de-cursos-on-line/ 301
+/blog/lancamento-de-infoprodutos /servicos/lancamento-de-cursos-on-line/ 301
+/blog/criacao-de-websites/ /servicos/desenvolvimento-de-website-e-pagina-de-vendas/ 301
+/blog/criacao-de-websites /servicos/desenvolvimento-de-website-e-pagina-de-vendas/ 301
+/servicos/marketing-digital-para-academias/ /cases/marketing-para-academias/ 301
+/servicos/marketing-digital-para-academias /cases/marketing-para-academias/ 301
+/blog/marketing-digital-para-academias/ /cases/marketing-para-academias/ 301
+/blog/marketing-digital-para-academias /cases/marketing-para-academias/ 301
+/servicos/marketing-digital-para-escolas/ /cases/marketing-para-escolas/ 301
+/servicos/marketing-digital-para-escolas /cases/marketing-para-escolas/ 301
+/blog/marketing-digital-para-escolas/ /cases/marketing-para-escolas/ 301
+/blog/marketing-digital-para-escolas /cases/marketing-para-escolas/ 301
+/servicos/marketing-digital-para-contabilidade/ /cases/marketing-para-escritorio-de-contabilidade/ 301
+/servicos/marketing-digital-para-contabilidade /cases/marketing-para-escritorio-de-contabilidade/ 301
+/lancamento-de-cursos-on-line/ /servicos/lancamento-de-cursos-on-line/ 301
+/lancamento-de-cursos-on-line /servicos/lancamento-de-cursos-on-line/ 301
+/gestao-de-trafego-pago/ /servicos/gestao-de-trafego/ 301
+/gestao-de-trafego-pago /servicos/gestao-de-trafego/ 301
+/gestao-de-midias-sociais/ /servicos/gestao-de-redes-sociais/ 301
+/gestao-de-midias-sociais /servicos/gestao-de-redes-sociais/ 301
+/criacao-de-websites/ /servicos/desenvolvimento-de-website-e-pagina-de-vendas/ 301
+/criacao-de-websites /servicos/desenvolvimento-de-website-e-pagina-de-vendas/ 301
+/blog/marketing-digital-para-advogados/ /cases/marketing-para-advogados/ 301
+/blog/marketing-digital-para-advogados /cases/marketing-para-advogados/ 301
+/blog/marketing-digital-para-dentistas/ /cases/marketing-para-clinicas-odontologicas/ 301
+/blog/marketing-digital-para-dentistas /cases/marketing-para-clinicas-odontologicas/ 301
+/blog/marketing-digital-para-ecommerce/ /cases/marketing-para-ecommerce-loja-virtual/ 301
+/blog/marketing-digital-para-ecommerce /cases/marketing-para-ecommerce-loja-virtual/ 301
+/blog/seo-local-para-pequenas-empresas/ /servicos/seo-search-engine-optimization/ 301
+/blog/seo-local-para-pequenas-empresas /servicos/seo-search-engine-optimization/ 301
+/blog/como-anunciar-no-google-ads/ /servicos/gestao-de-trafego/ 301
+/blog/como-anunciar-no-google-ads /servicos/gestao-de-trafego/ 301
+/blog/velocidade-do-site-e-seo/ /blog/por-que-a-velocidade-do-seu-site-pode-fazer-toda-a-diferenca-nos-resultados/ 301
+/blog/velocidade-do-site-e-seo /blog/por-que-a-velocidade-do-seu-site-pode-fazer-toda-a-diferenca-nos-resultados/ 301
