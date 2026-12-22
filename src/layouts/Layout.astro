@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import SeoMeta from '../components/SeoMeta.astro';
 import EntitySchema from '../components/EntitySchema.astro';
 import WhatsAppCta from '../components/WhatsAppCta.astro';
+import ConsentManager from '../components/ConsentManager.astro';
 
 interface Props {
 	title: string;
@@ -87,6 +88,7 @@ const {
 				</div>
 			)
 		}
+		<ConsentManager />
 	</body>
 </html>
 

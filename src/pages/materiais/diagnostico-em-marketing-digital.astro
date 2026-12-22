@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import FinalCta from '../../components/FinalCta.astro';
+import ConsentEmbed from '../../components/ConsentEmbed.astro';
 ---
 
 <Layout
@@ -21,12 +22,11 @@ import FinalCta from '../../components/FinalCta.astro';
 	<section class="embed" aria-label="Ferramenta de diagnóstico em marketing digital">
 		<div class="site-container">
 			<div class="frame">
-				<iframe
+				<ConsentEmbed
 					src="https://diagnostico-mkt-guerova.lovable.app/embed?start=1"
 					title="Diagnóstico em Marketing Digital Guerova"
-					loading="lazy"
-					width="100%"
-				></iframe>
+					description="Ferramenta interativa de Diagnóstico em Marketing Digital da Guerova, hospedada em serviço parceiro."
+				/>
 			</div>
 		</div>
 	</section>
