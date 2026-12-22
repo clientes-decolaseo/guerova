@@ -1,0 +1,196 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FinalCta from '../components/FinalCta.astro';
+import WhatsAppCta from '../components/WhatsAppCta.astro';
+
+const faqs = [
+	{
+		question: 'A Guerova atende empresas de Mogi das Cruzes mesmo com base em Suzano?',
+		answer:
+			'Sim. A base da Guerova fica em Suzano, cidade vizinha no Alto Tietê, e Mogi das Cruzes está entre as cidades atendidas pela agência. O trabalho é conduzido online, com reuniões por videochamada e contato direto pelo WhatsApp em horário comercial.',
+	},
+	{
+		question: 'Vocês têm escritório em Mogi das Cruzes?',
+		answer:
+			'Não. Nosso endereço é Rua Abdo Rachid, 160, Sala 04, Centro, Suzano/SP. Preferimos deixar isso claro: atendemos empresas mogianas a partir da base em Suzano, sem endereço fictício na cidade.',
+	},
+	{
+		question: 'Quais serviços de marketing digital vocês oferecem em Mogi das Cruzes?',
+		answer:
+			'Gestão de tráfego pago (Google Ads, Meta Ads e LinkedIn Ads), gestão de redes sociais, criação de sites e páginas de vendas, SEO, automação e inteligência artificial, produção de vídeos e lançamento de cursos online.',
+	},
+	{
+		question: 'Como começo: preciso contratar tudo de uma vez?',
+		answer:
+			'Não. O primeiro passo é um diagnóstico da presença digital da sua empresa para identificar o gargalo principal — anúncios, redes sociais, site ou posicionamento no Google. A partir dele, montamos uma proposta com o serviço que faz sentido para o seu momento.',
+	},
+	{
+		question: 'Como falo com a equipe?',
+		answer:
+			'Pelo WhatsApp (11) 97349-6053 ou pelo e-mail contato@guerova.com.br, de segunda a sexta, das 9h às 18h (almoço das 12h às 13h).',
+	},
+];
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Service',
+			name: 'Agência de Marketing Digital em Mogi das Cruzes',
+			serviceType: 'Marketing digital para empresas de Mogi das Cruzes',
+			description:
+				'Agência de marketing digital com base em Suzano que atende empresas de Mogi das Cruzes e do Alto Tietê: tráfego pago, redes sociais, criação de sites, SEO, automação com IA e produção de vídeos.',
+			provider: { '@id': 'https://guerova.com.br/#organization' },
+			url: 'https://guerova.com.br/agencia-de-marketing-digital-em-mogi-das-cruzes/',
+			areaServed: { '@type': 'City', name: 'Mogi das Cruzes' },
+		},
+		{
+			'@type': 'FAQPage',
+			mainEntity: faqs.map((faq) => ({
+				'@type': 'Question',
+				name: faq.question,
+				acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+			})),
+		},
+	],
+};
+---
+
+<Layout
+	title="Agência de Marketing Digital em Mogi das Cruzes | Guerova"
+	description="Agência de marketing digital para empresas de Mogi das Cruzes: tráfego pago, redes sociais, sites, SEO e IA. Base em Suzano, atendimento no Alto Tietê. Nota 5,0 no Google."
+	canonicalPath="/agencia-de-marketing-digital-em-mogi-das-cruzes/"
+>
+	<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+	<section class="page" aria-labelledby="mogi-title">
+		<div class="site-container inner">
+			<p class="eyebrow">Marketing digital no Alto Tietê</p>
+			<h1 id="mogi-title">Agência de Marketing Digital em Mogi das Cruzes</h1>
+			<p class="lead">
+				Sua empresa em Mogi das Cruzes disputa a atenção do cliente com concorrentes da cidade
+				inteira — e de fora dela. A Guerova ajuda empresas mogianas a serem encontradas no Google,
+				anunciarem para quem está pronto para comprar e transformarem cliques em conversas no
+				WhatsApp.
+			</p>
+			<p>
+				Somos transparentes sobre onde estamos: nossa base fica em <strong>Suzano</strong>, cidade
+				vizinha no Alto Tietê, na Rua Abdo Rachid, 160, Sala 04, Centro. Mogi das Cruzes está entre
+				as cidades que atendemos, junto de Poá, Ferraz de Vasconcelos, Arujá e Itaquaquecetuba — sem
+				endereço fictício e sem promessa milagrosa. No Perfil da Empresa no Google, a Guerova tem
+				<strong>nota 5,0, com 74 avaliações</strong> de clientes.
+			</p>
+			<WhatsAppCta label="Falar com a Guerova no WhatsApp" variant="primary" />
+
+			<h2>O que fazemos por empresas de Mogi das Cruzes</h2>
+			<ul class="services">
+				<li>
+					<a href="/servicos/gestao-de-trafego/">Gestão de tráfego pago em Mogi das Cruzes</a> —
+					campanhas no Google Ads, Meta Ads e LinkedIn Ads segmentadas para a cidade e a região, para
+					quem procura o que você vende.
+				</li>
+				<li>
+					<a href="/servicos/gestao-de-redes-sociais/">Gestão de redes sociais</a> — planejamento de
+					conteúdo e presença profissional no Instagram e nas demais redes, com a identidade da sua
+					empresa.
+				</li>
+				<li>
+					<a href="/servicos/desenvolvimento-de-website-e-pagina-de-vendas/"
+						>Criação de sites e páginas de vendas</a
+					> — site rápido, responsivo e preparado para converter visita em contato.
+				</li>
+				<li>
+					<a href="/servicos/seo-search-engine-optimization/">SEO em Mogi das Cruzes</a> — otimização
+					para sua empresa aparecer nas buscas do Google quando o cliente da cidade procura pelo seu
+					serviço.
+				</li>
+				<li>
+					<a href="/servicos/automacao-de-marketing-digital/">Automação e inteligência artificial</a>
+					— atendimento e processos comerciais automatizados para não perder lead por demora na
+					resposta.
+				</li>
+				<li>
+					<a href="/servicos/video-maker/">Produção de vídeos</a> — roteiro, gravação e edição para
+					redes sociais, anúncios e páginas de vendas.
+				</li>
+			</ul>
+
+			<h2>Por que uma agência do Alto Tietê para a sua empresa mogiana</h2>
+			<p>
+				Mogi das Cruzes concentra comércio, serviços, saúde, educação e indústria, e o cliente da
+				cidade pesquisa antes de comprar: compara no Google, olha o Instagram, lê avaliações e chama
+				no WhatsApp quem aparece primeiro e transmite confiança. Estar na região vizinha significa
+				conhecer esse comportamento de perto — as cidades do Alto Tietê compartilham o mesmo público
+				que circula entre Suzano, Mogi, Poá e Ferraz — e, ao mesmo tempo, operar com estrutura de
+				agência completa: estratégia, tráfego, conteúdo, site e dados na mesma equipe.
+			</p>
+			<p>
+				A Guerova é conduzida pelo fundador Eron Soares e já publica no site os reconhecimentos da
+				sua trajetória, como o Selo USP DNA e o Prêmio SEBRAE de Inovação — detalhes na
+				<a href="/sobre/">página sobre a agência</a>. Os
+				<a href="/cases/">cases publicados</a> mostram os segmentos atendidos, de clínicas e
+				academias a e-commerces e escritórios.
+			</p>
+
+			<h2>Como trabalhamos</h2>
+			<ol class="steps">
+				<li>
+					<strong>Diagnóstico:</strong> analisamos site, redes sociais, anúncios e presença no Google
+					para encontrar o gargalo que trava as vendas hoje.
+				</li>
+				<li>
+					<strong>Plano:</strong> definimos canal, verba e metas com base no seu mercado em Mogi e na
+					região, sem pacote genérico.
+				</li>
+				<li>
+					<strong>Execução:</strong> campanhas, conteúdo e páginas entram no ar com acompanhamento da
+					equipe em horário comercial.
+				</li>
+				<li>
+					<strong>Dados e ajuste:</strong> relatórios de resultado e otimização contínua do que gera
+					contato e venda.
+				</li>
+			</ol>
+			<p>
+				Quer saber como sua empresa está hoje? Comece pelo
+				<a href="/materiais/diagnostico-em-marketing-digital/">diagnóstico de marketing digital</a>
+				ou pelo <a href="/materiais/diagnostico-do-instagram/">diagnóstico do Instagram</a>, e fale
+				com a equipe pelo WhatsApp (11) 97349-6053.
+			</p>
+
+			<h2>Perguntas frequentes</h2>
+			<div class="faqs">
+				{
+					faqs.map((faq) => (
+						<details>
+							<summary>{faq.question}</summary>
+							<p>{faq.answer}</p>
+						</details>
+					))
+				}
+			</div>
+
+			<p class="note">
+				Veja <a href="/servicos/">todos os serviços da Guerova</a>, os
+				<a href="/cases/">cases</a> ou a <a href="/contato/">página de contato</a>.
+			</p>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.page { padding-block: var(--space-16); }
+	.inner { display: grid; justify-items: start; gap: var(--space-5); max-width: 46rem; }
+	h1, h2, p, ul, ol { margin: 0; }
+	.lead, p, li { color: var(--color-text); }
+	.services, .steps { display: grid; gap: var(--space-3); padding-left: 1.25rem; }
+	a { font-weight: 600; }
+	.faqs { display: grid; gap: var(--space-3); width: 100%; }
+	details {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		padding: var(--space-4) var(--space-5);
+	}
+	summary { font-weight: 600; cursor: pointer; color: var(--color-heading); }
+	details p { margin-top: var(--space-3); }
+</style>

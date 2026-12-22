@@ -77,7 +77,19 @@ const year = 2026;
 	<div class="site-container cities">
 		<p>
 			<strong>Cidades atendidas:</strong>
-			{site.cities.join(', ')} e atendimento remoto em todo o Brasil
+			{
+				site.cities.map((city, index) => (
+					<>
+						{index > 0 && ', '}
+						{city === 'Mogi das Cruzes' ? (
+							<a href="/agencia-de-marketing-digital-em-mogi-das-cruzes/">{city}</a>
+						) : (
+							city
+						)}
+					</>
+				))
+			}
+			e atendimento remoto em todo o Brasil
 		</p>
 	</div>
 

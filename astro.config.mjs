@@ -1,6 +1,6 @@
 // @ts-check
 import { execSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -10,7 +10,8 @@ import tailwindcss from '@tailwindcss/vite';
 // lastmod real, sem inventar data:
 // - posts do blog: pubDate do frontmatter (não há campo de atualização);
 // - demais páginas: data do último commit do arquivo-fonte (git log).
-// Se o git não estiver disponível no ambiente de build, a URL fica sem lastmod.
+// Sem git no ambiente de build, cai para o mtime do arquivo-fonte
+// (data real do checkout/edição, nunca futura) para nenhuma URL ficar sem lastmod.
 const rootDir = process.cwd();
 
 /** @type {Map<string, string>} rota -> data ISO */
@@ -23,7 +24,12 @@ function gitDate(file) {
 			encoding: 'utf8',
 			stdio: ['ignore', 'pipe', 'ignore'],
 		}).trim();
-		return out || undefined;
+		if (out) return out;
+	} catch {
+		// sem git: usa o mtime do arquivo-fonte abaixo
+	}
+	try {
+		return statSync(path.join(rootDir, file)).mtime.toISOString();
 	} catch {
 		return undefined;
 	}
@@ -43,6 +49,12 @@ const staticRoutes = {
 	'/materiais/diagnostico-em-marketing-digital/':
 		'src/pages/materiais/diagnostico-em-marketing-digital.astro',
 	'/cursos/': 'src/pages/cursos.astro',
+	'/cursos/curso-meta-ads/': 'src/pages/cursos/curso-meta-ads.astro',
+	'/lancamentos/': 'src/pages/lancamentos.astro',
+	'/servicos/video-maker/': 'src/pages/servicos/video-maker.astro',
+	'/materiais/diagnostico-do-instagram/': 'src/pages/materiais/diagnostico-do-instagram.astro',
+	'/agencia-de-marketing-digital-em-mogi-das-cruzes/':
+		'src/pages/agencia-de-marketing-digital-em-mogi-das-cruzes.astro',
 	'/contato/': 'src/pages/contato.astro',
 };
 for (const [route, file] of Object.entries(staticRoutes)) {
