@@ -121,6 +121,7 @@ async function main() {
 		`- [Curso Meta Ads](${site}/cursos/curso-meta-ads/): Curso de janeiro da Guerova Academy sobre anúncios no Instagram e no Facebook.`,
 		`- [Lançamentos](${site}/lancamentos/): Lançamentos mensais de cursos da Guerova Academy.`,
 		`- [Diagnóstico do Instagram](${site}/materiais/diagnostico-do-instagram/): Ferramenta gratuita de análise do perfil do Instagram da empresa.`,
+		`- [Agência de Marketing Digital em Mogi das Cruzes](${site}/agencia-de-marketing-digital-em-mogi-das-cruzes/): Atendimento a empresas de Mogi das Cruzes e do Alto Tietê a partir da base em Suzano: tráfego pago, redes sociais, sites, SEO, automação com IA e vídeos.`,
 		`- [Contato](${site}/contato/): Converse com especialistas em marketing digital e solicite um orçamento.`,
 		`- [Blog](${site}/blog/): Os melhores conteúdos sobre Marketing Digital para a sua empresa vender mais e se manter informada.`,
 		'',
