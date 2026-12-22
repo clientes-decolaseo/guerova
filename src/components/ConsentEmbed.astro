@@ -1,0 +1,86 @@
+---
+/**
+ * Conteúdo incorporado de terceiros atrás de consentimento (PR3).
+ *
+ * O iframe só é criado quando o visitante aceita os cookies no banner ou
+ * clica em "Carregar conteúdo" nesta facade — o clique carrega apenas este
+ * embed, sem conceder consentimento global de medição. Antes disso, nenhum
+ * pedido é feito ao terceiro.
+ */
+interface Props {
+	src: string;
+	title: string;
+	description: string;
+}
+
+const { src, title, description } = Astro.props;
+---
+
+<div class="consent-embed" data-embed-src={src} data-embed-title={title}>
+	<div class="consent-embed-facade">
+		<p>{description}</p>
+		<button type="button" class="consent-embed-btn" data-embed-load>Carregar conteúdo</button>
+		<p class="consent-embed-note">
+			Ao carregar, você concorda com o uso de cookies pelo serviço incorporado. Detalhes na
+			<a href="/politica-de-privacidade/">Política de Privacidade</a>.
+		</p>
+	</div>
+</div>
+
+<style>
+	.consent-embed {
+		width: 100%;
+		height: 100%;
+		min-height: inherit;
+	}
+
+	.consent-embed :global(iframe) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: inherit;
+		border: 0;
+	}
+
+	.consent-embed-facade {
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		gap: 1rem;
+		height: 100%;
+		min-height: inherit;
+		padding: 2rem;
+		text-align: center;
+		color: var(--color-text);
+	}
+
+	.consent-embed-facade p {
+		margin: 0;
+		max-width: 32rem;
+	}
+
+	.consent-embed-btn {
+		padding: 0.625rem 1.5rem;
+		border-radius: 999px;
+		border: 1px solid var(--color-primary);
+		background: var(--color-primary);
+		color: #fff;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.consent-embed-btn:focus-visible {
+		outline: 2px solid var(--color-accent-vivid, #b47cfd);
+		outline-offset: 2px;
+	}
+
+	.consent-embed-note {
+		font-size: 0.875rem;
+	}
+
+	.consent-embed-note a {
+		color: var(--color-primary-text-on-surface, #948bcc);
+		font-weight: 600;
+	}
+</style>

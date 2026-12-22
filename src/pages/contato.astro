@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import FinalCta from '../components/FinalCta.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import ConsentEmbed from '../components/ConsentEmbed.astro';
 import site from '../data/site.json';
 
 const mapSrc =
@@ -42,13 +43,11 @@ const mapSrc =
 		<div class="site-container">
 			<h2 id="map-title" class="sr-only">Localização do escritório em Suzano</h2>
 			<div class="map-frame">
-				<iframe
+				<ConsentEmbed
 					src={mapSrc}
 					title="Mapa do escritório da Guerova Marketing Digital em Suzano"
-					loading="lazy"
-					referrerpolicy="no-referrer-when-downgrade"
-					allowfullscreen
-				></iframe>
+					description="Mapa do Google com a localização do escritório da Guerova em Suzano/SP."
+				/>
 			</div>
 		</div>
 	</section>

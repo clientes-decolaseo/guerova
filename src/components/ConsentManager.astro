@@ -1,0 +1,254 @@
+---
+/**
+ * Medição + LGPD (PR3).
+ *
+ * O Google Tag Manager só é carregado depois do consentimento do visitante
+ * e somente se PUBLIC_GTM_ID estiver definida no ambiente (Cloudflare
+ * Worker em produção). Sem a variável, nenhum script de medição carrega e
+ * o site funciona normalmente — estado inativo, não quebrado.
+ *
+ * Consent Mode v2: defaults negados são definidos antes de o container
+ * carregar e atualizados para "granted" quando o visitante aceita.
+ */
+const gtmId = import.meta.env.PUBLIC_GTM_ID ?? '';
+---
+
+<div
+	id="consent-banner"
+	class="consent-banner"
+	role="dialog"
+	aria-live="polite"
+	aria-label="Aviso de cookies e privacidade"
+	hidden
+>
+	<p>
+		Usamos cookies de medição (Google Analytics via Google Tag Manager) e conteúdo incorporado de
+		terceiros para entender como o site é usado e melhorar nossos serviços. Você pode aceitar ou
+		recusar; recusar não impede o uso do site. Saiba mais na
+		<a href="/politica-de-privacidade/">Política de Privacidade</a>.
+	</p>
+	<div class="consent-actions">
+		<button type="button" id="consent-reject" class="consent-btn consent-btn-ghost">Recusar</button>
+		<button type="button" id="consent-accept" class="consent-btn consent-btn-primary">Aceitar</button>
+	</div>
+</div>
+
+<script define:vars={{ gtmId }}>
+	(function () {
+		var STORAGE_KEY = 'guerova-consent-v1';
+		window.dataLayer = window.dataLayer || [];
+		function gtag() {
+			window.dataLayer.push(arguments);
+		}
+		window.gtag = window.gtag || gtag;
+
+		// Consent Mode v2: tudo negado por padrão, antes de qualquer container.
+		gtag('consent', 'default', {
+			ad_storage: 'denied',
+			ad_user_data: 'denied',
+			ad_personalization: 'denied',
+			analytics_storage: 'denied',
+			functionality_storage: 'denied',
+			personalization_storage: 'denied',
+			security_storage: 'granted',
+			wait_for_update: 500,
+		});
+
+		var banner = document.getElementById('consent-banner');
+		var gtmLoaded = false;
+
+		function storedChoice() {
+			try {
+				return window.localStorage.getItem(STORAGE_KEY);
+			} catch (e) {
+				return null;
+			}
+		}
+
+		function saveChoice(value) {
+			try {
+				window.localStorage.setItem(STORAGE_KEY, value);
+			} catch (e) {
+				/* armazenamento indisponível: a escolha vale só nesta página */
+			}
+		}
+
+		function loadGtm() {
+			if (gtmLoaded || !gtmId) return;
+			gtmLoaded = true;
+			window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+			var script = document.createElement('script');
+			script.async = true;
+			script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+			document.head.appendChild(script);
+		}
+
+		function loadEmbed(frame) {
+			var src = frame.getAttribute('data-embed-src');
+			if (!src || frame.getAttribute('data-embed-loaded')) return;
+			frame.setAttribute('data-embed-loaded', 'true');
+			var iframe = document.createElement('iframe');
+			iframe.src = src;
+			iframe.title = frame.getAttribute('data-embed-title') || 'Conteúdo incorporado';
+			iframe.loading = 'lazy';
+			iframe.setAttribute('allowfullscreen', '');
+			iframe.referrerPolicy = 'no-referrer-when-downgrade';
+			frame.replaceChildren(iframe);
+		}
+
+		function loadAllEmbeds() {
+			document.querySelectorAll('[data-embed-src]').forEach(loadEmbed);
+		}
+
+		function applyGranted() {
+			gtag('consent', 'update', {
+				ad_storage: 'granted',
+				ad_user_data: 'granted',
+				ad_personalization: 'granted',
+				analytics_storage: 'granted',
+				functionality_storage: 'granted',
+				personalization_storage: 'granted',
+			});
+			loadGtm();
+			loadAllEmbeds();
+		}
+
+		function hideBanner() {
+			if (banner) banner.hidden = true;
+		}
+
+		function showBanner() {
+			if (banner) banner.hidden = false;
+		}
+
+		var choice = storedChoice();
+		if (choice === 'granted') {
+			applyGranted();
+		} else if (choice !== 'denied') {
+			showBanner();
+		}
+
+		var accept = document.getElementById('consent-accept');
+		var reject = document.getElementById('consent-reject');
+		if (accept) {
+			accept.addEventListener('click', function () {
+				saveChoice('granted');
+				hideBanner();
+				applyGranted();
+			});
+		}
+		if (reject) {
+			reject.addEventListener('click', function () {
+				saveChoice('denied');
+				hideBanner();
+			});
+		}
+
+		// Reabrir preferências (link no rodapé).
+		document.querySelectorAll('[data-consent-preferences]').forEach(function (el) {
+			el.addEventListener('click', function (event) {
+				event.preventDefault();
+				showBanner();
+			});
+		});
+
+		// Facade dos embeds: clique carrega só aquele conteúdo incorporado,
+		// sem conceder consentimento global de medição.
+		document.querySelectorAll('[data-embed-load]').forEach(function (button) {
+			button.addEventListener('click', function () {
+				var frame = button.closest('[data-embed-src]');
+				if (frame) loadEmbed(frame);
+			});
+		});
+
+		// Eventos de clique (só com consentimento concedido, sem PII).
+		document.addEventListener(
+			'click',
+			function (event) {
+				if (storedChoice() !== 'granted') return;
+				var link = event.target.closest ? event.target.closest('a[href]') : null;
+				if (!link) return;
+				var href = link.getAttribute('href') || '';
+				var text = (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+				var name = null;
+				if (/wa\.me|api\.whatsapp\.com|whatsapp\.com\/send/i.test(href)) name = 'whatsapp_click';
+				else if (href.indexOf('tel:') === 0) name = 'phone_click';
+				else if (href.indexOf('mailto:') === 0) name = 'email_click';
+				else if (/diagnostico/i.test(href) || /diagn[óo]stico/i.test(text)) name = 'diagnostico_click';
+				else if (/cursos|academy/i.test(href)) name = 'cursos_click';
+				if (!name) return;
+				window.dataLayer.push({
+					event: name,
+					page_path: window.location.pathname,
+					link_url: href.split('?')[0],
+					link_text: text,
+				});
+			},
+			true,
+		);
+	})();
+</script>
+
+<style>
+	.consent-banner {
+		position: fixed;
+		left: 1rem;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 90;
+		max-width: 34rem;
+		padding: 1.25rem;
+		border-radius: var(--radius-lg, 1rem);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
+		color: var(--color-text);
+	}
+
+	.consent-banner[hidden] {
+		display: none;
+	}
+
+	.consent-banner p {
+		margin: 0 0 1rem;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+	}
+
+	.consent-banner a {
+		color: var(--color-primary-text-on-surface, #948bcc);
+		font-weight: 600;
+	}
+
+	.consent-actions {
+		display: flex;
+		gap: 0.75rem;
+		justify-content: flex-end;
+		flex-wrap: wrap;
+	}
+
+	.consent-btn {
+		padding: 0.625rem 1.5rem;
+		border-radius: 999px;
+		border: 1px solid var(--color-border);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.consent-btn-ghost {
+		background: transparent;
+		color: var(--color-heading, #fff);
+	}
+
+	.consent-btn-primary {
+		background: var(--color-primary);
+		border-color: var(--color-primary);
+		color: #fff;
+	}
+
+	.consent-btn:focus-visible {
+		outline: 2px solid var(--color-accent-vivid, #b47cfd);
+		outline-offset: 2px;
+	}
+</style>
