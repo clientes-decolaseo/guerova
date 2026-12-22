@@ -19,7 +19,8 @@
           "href": "/servicos/sistemas-com-inteligencia-artificial-para-marketing-digital/"
         },
         { "label": "Automação de Marketing", "href": "/servicos/automacao-de-marketing-digital/" },
-        { "label": "Lançamento de Cursos", "href": "/servicos/lancamento-de-cursos-on-line/" }
+        { "label": "Lançamento de Cursos", "href": "/servicos/lancamento-de-cursos-on-line/" },
+        { "label": "Video Maker", "href": "/servicos/video-maker/" }
       ]
     },
     {
@@ -46,8 +47,27 @@
         { "label": "Distribuidoras de Gás", "href": "/cases/marketing-para-distribuidoras-de-gas/" }
       ]
     },
-    { "label": "Materiais", "href": "/materiais/" },
-    { "label": "Cursos", "href": "/cursos/" },
+    {
+      "label": "Materiais",
+      "href": "/materiais/",
+      "children": [
+        { "label": "Todos os materiais", "href": "/materiais/" },
+        {
+          "label": "Diagnóstico em Marketing Digital",
+          "href": "/materiais/diagnostico-em-marketing-digital/"
+        },
+        { "label": "Diagnóstico do Instagram", "href": "/materiais/diagnostico-do-instagram/" }
+      ]
+    },
+    {
+      "label": "Cursos",
+      "href": "/cursos/",
+      "children": [
+        { "label": "Todos os cursos", "href": "/cursos/" },
+        { "label": "Curso Meta Ads", "href": "/cursos/curso-meta-ads/" },
+        { "label": "Lançamentos", "href": "/lancamentos/" }
+      ]
+    },
     { "label": "Contato", "href": "/contato/" },
     { "label": "Blog", "href": "/blog/" }
   ],
@@ -64,6 +84,7 @@
       "href": "/servicos/sistemas-com-inteligencia-artificial-para-marketing-digital/"
     },
     { "label": "Automação de Marketing", "href": "/servicos/automacao-de-marketing-digital/" },
+    { "label": "Video Maker", "href": "/servicos/video-maker/" },
     { "label": "Guerova Academy", "href": "/cursos/" }
   ]
 }

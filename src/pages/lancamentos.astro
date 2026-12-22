@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout
+	title="Lançamentos Guerova | Cursos e novidades"
+	description="Lançamentos da Guerova Academy: um curso novo por mês. Em janeiro, o Curso Meta Ads. Acompanhe as próximas turmas e novidades da Guerova."
+	canonicalPath="/lancamentos/"
+>
+	<section class="page" aria-labelledby="lancamentos-title">
+		<div class="site-container inner">
+			<p class="eyebrow">Guerova Academy</p>
+			<h1 id="lancamentos-title">Lançamentos de Cursos</h1>
+			<p class="lead">
+				A cada mês, um curso novo da Guerova Academy sobre um tema de marketing digital. Aqui você
+				acompanha o lançamento atual e as próximas turmas.
+			</p>
+			<article class="card">
+				<p class="card-eyebrow">Lançamento de janeiro</p>
+				<h2>Curso Meta Ads</h2>
+				<p>
+					Campanhas no Instagram e no Facebook com segmentação, criativos e leitura de métricas,
+					do zero à otimização.
+				</p>
+				<Button variant="menu-cta" href="/cursos/curso-meta-ads/">Ver o curso de janeiro</Button>
+			</article>
+			<h2>Quer lançar o seu curso?</h2>
+			<p>
+				Se você é especialista e quer transformar seu conhecimento em um curso digital, a Guerova
+				cuida da estrutura completa: página de vendas, funil, plataforma, anúncios e VSL. Conheça o
+				serviço de <a href="/servicos/lancamento-de-cursos-on-line/">lançamento de cursos online</a>.
+			</p>
+			<p class="note">Todos os cursos ficam em <a href="/cursos/">Cursos Guerova</a>.</p>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.page { padding-block: var(--space-16); }
+	.inner { display: grid; justify-items: start; gap: var(--space-5); max-width: 46rem; }
+	h1, h2, p { margin: 0; }
+	.lead, p { color: var(--color-text); }
+	.card {
+		display: grid; gap: var(--space-4); justify-items: start; width: 100%;
+		padding: var(--space-8); border-radius: var(--radius-lg);
+		background: var(--color-surface); border: 1px solid var(--color-border);
+	}
+	.card-eyebrow { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
+	a { font-weight: 600; }
+</style>

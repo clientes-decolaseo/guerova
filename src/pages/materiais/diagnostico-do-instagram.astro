@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import ConsentEmbed from '../../components/ConsentEmbed.astro';
+---
+
+<Layout
+	title="Diagnóstico do Instagram | Materiais Guerova"
+	description="Faça o diagnóstico gratuito do Instagram da sua empresa com a ferramenta da Guerova e descubra os pontos de atenção do seu perfil."
+	canonicalPath="/materiais/diagnostico-do-instagram/"
+>
+	<section class="page" aria-labelledby="diag-title">
+		<div class="site-container inner">
+			<p class="eyebrow">Materiais gratuitos</p>
+			<h1 id="diag-title">Diagnóstico do Instagram</h1>
+			<p class="lead">
+				Analise o perfil do Instagram da sua empresa e veja os principais pontos de atenção para
+				transformar seguidores em clientes.
+			</p>
+			<div class="embed-wrap">
+				<ConsentEmbed
+					src="https://guerova.click/analise/guerova-be26?embed=1"
+					title="Análise do Instagram"
+					description="A ferramenta de diagnóstico do Instagram é carregada de um serviço externo (guerova.click). Clique para carregar e fazer sua análise."
+				/>
+			</div>
+			<p class="note">
+				Quer uma análise completa do seu marketing? Faça também o
+				<a href="/materiais/diagnostico-em-marketing-digital/">Diagnóstico em Marketing Digital</a>.
+			</p>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.page { padding-block: var(--space-16); }
+	.inner { display: grid; gap: var(--space-5); }
+	h1, p { margin: 0; }
+	.lead, .note { color: var(--color-text); max-width: 46rem; }
+	.embed-wrap {
+		width: 100%; min-height: 80vh; border-radius: var(--radius-lg);
+		border: 1px solid var(--color-border); background: var(--color-surface); overflow: hidden;
+	}
+	a { font-weight: 600; }
+</style>

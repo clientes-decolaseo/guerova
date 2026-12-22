@@ -5,43 +5,47 @@ import Button from '../components/Button.astro';
 ---
 
 <Layout
-	title="Cursos - Guerova Marketing Digital"
-	description="Aprenda marketing digital com especialistas — cursos completos em tráfego, redes sociais e estratégias eficazes."
+	title="Cursos Guerova | Guerova Academy"
+	description="Cursos de marketing digital da Guerova Academy, um tema por mês. Em janeiro: Curso Meta Ads, para anunciar no Instagram e no Facebook com estratégia."
 	canonicalPath="/cursos/"
 >
 	<section class="academy" aria-labelledby="academy-title">
 		<div class="site-container academy-inner">
-			<h1 id="academy-title">Guerova Academy</h1>
-			<p>
-				Aprenda marketing digital com especialistas — cursos completos em tráfego, redes sociais e estratégias
-				eficazes.
+			<p class="eyebrow">Guerova Academy</p>
+			<h1 id="academy-title">Cursos Guerova</h1>
+			<p class="lead">
+				Um curso por mês, com o mesmo método que a Guerova aplica nos clientes: estratégia, dados e
+				execução. O curso em destaque agora é o de janeiro.
 			</p>
-			<Button variant="menu-cta" href="https://cursos.guerova.com.br/" newTab>
-				Acessar Guerova Academy
-			</Button>
+			<article class="card">
+				<p class="card-eyebrow">Curso de janeiro</p>
+				<h2>Curso Meta Ads</h2>
+				<p>
+					Aprenda a anunciar no Instagram e no Facebook com segmentação, criativos e leitura de
+					métricas — sem depender de impulsionamento no escuro.
+				</p>
+				<Button variant="menu-cta" href="/cursos/curso-meta-ads/">Ver o curso</Button>
+			</article>
+			<p class="note">
+				Quer lançar o seu próprio curso? Conheça o serviço de
+				<a href="/servicos/lancamento-de-cursos-on-line/">lançamento de cursos online</a> e a página de
+				<a href="/lancamentos/">lançamentos da Guerova</a>.
+			</p>
 		</div>
 	</section>
 	<FinalCta />
 </Layout>
 
 <style>
-	.academy {
-		padding-block: var(--space-16);
+	.academy { padding-block: var(--space-16); }
+	.academy-inner { display: grid; justify-items: start; gap: var(--space-6); max-width: 46rem; }
+	h1, h2, p { margin: 0; }
+	.lead, .card p, .note { color: var(--color-text); }
+	.card {
+		display: grid; gap: var(--space-4); justify-items: start; width: 100%;
+		padding: var(--space-8); border-radius: var(--radius-lg);
+		background: var(--color-surface); border: 1px solid var(--color-border);
 	}
-
-	.academy-inner {
-		display: grid;
-		justify-items: start;
-		gap: var(--space-6);
-		max-width: 46rem;
-	}
-
-	h1 {
-		margin: 0;
-	}
-
-	p {
-		margin: 0;
-		color: var(--color-text);
-	}
+	.card-eyebrow { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
+	.note a { font-weight: 600; }
 </style>

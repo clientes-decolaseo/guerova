@@ -29,7 +29,10 @@
 - [Serviços](https://guerova.com.br/servicos/): Gestão de tráfego, redes sociais, websites, SEO, inteligência artificial, vendarketing e lançamento de cursos.
 - [Cases](https://guerova.com.br/cases/): Resultados reais em academias, clínicas, escritórios, e-commerces e outros segmentos.
 - [Materiais](https://guerova.com.br/materiais/): Diagnóstico em Marketing Digital e conteúdos para fortalecer sua operação.
-- [Cursos](https://guerova.com.br/cursos/): Aprenda marketing digital com especialistas na Guerova Academy.
+- [Cursos](https://guerova.com.br/cursos/): Cursos da Guerova Academy, um tema por mês; em janeiro, o Curso Meta Ads.
+- [Curso Meta Ads](https://guerova.com.br/cursos/curso-meta-ads/): Curso de janeiro da Guerova Academy sobre anúncios no Instagram e no Facebook.
+- [Lançamentos](https://guerova.com.br/lancamentos/): Lançamentos mensais de cursos da Guerova Academy.
+- [Diagnóstico do Instagram](https://guerova.com.br/materiais/diagnostico-do-instagram/): Ferramenta gratuita de análise do perfil do Instagram da empresa.
 - [Contato](https://guerova.com.br/contato/): Converse com especialistas em marketing digital e solicite um orçamento.
 - [Blog](https://guerova.com.br/blog/): Os melhores conteúdos sobre Marketing Digital para a sua empresa vender mais e se manter informada.
 

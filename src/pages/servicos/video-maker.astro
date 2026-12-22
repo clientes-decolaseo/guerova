@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import WhatsAppCta from '../../components/WhatsAppCta.astro';
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	name: 'Video Maker',
+	serviceType: 'Produção de vídeos para marketing digital',
+	description:
+		'Produção de vídeos para redes sociais, anúncios e páginas de vendas: roteiro, gravação, edição e VSL com a equipe da Guerova.',
+	provider: { '@id': 'https://guerova.com.br/#organization' },
+	url: 'https://guerova.com.br/servicos/video-maker/',
+	areaServed: ['Suzano', 'Mogi das Cruzes', 'Poá', 'Ferraz de Vasconcelos', 'Arujá', 'Itaquaquecetuba', 'Brasil'],
+};
+---
+
+<Layout
+	title="Video Maker | Produção de Vídeos - Guerova"
+	description="Video Maker da Guerova: roteiro, gravação e edição de vídeos para redes sociais, anúncios e VSL, para sua empresa vender mais com vídeo."
+	canonicalPath="/servicos/video-maker/"
+>
+	<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+	<section class="page" aria-labelledby="video-title">
+		<div class="site-container inner">
+			<p class="eyebrow">Serviços Guerova</p>
+			<h1 id="video-title">Video Maker</h1>
+			<p class="lead">
+				Vídeo é o formato que mais gera atenção, confiança e venda nas redes sociais. No serviço de
+				Video Maker, a Guerova produz os vídeos da sua empresa com roteiro pensado para conversão —
+				não só imagem bonita.
+			</p>
+			<h2>O que produzimos</h2>
+			<ul>
+				<li>Vídeos para redes sociais: Reels, TikTok e Shorts</li>
+				<li>Criativos em vídeo para anúncios no Meta Ads e Google Ads</li>
+				<li>VSL (vídeo de vendas) para páginas e lançamentos</li>
+				<li>Vídeos institucionais e de apresentação da empresa</li>
+				<li>Roteiros completos para aulas e conteúdos de especialistas</li>
+				<li>Edição com legendas, cortes dinâmicos e identidade da marca</li>
+			</ul>
+			<h2>Como funciona</h2>
+			<p>
+				Começamos pelo objetivo: vender, captar leads ou fortalecer a marca. A partir daí, roteiro,
+				gravação e edição seguem a estratégia de marketing da sua empresa, integrados à
+				<a href="/servicos/gestao-de-redes-sociais/">gestão de redes sociais</a> e à
+				<a href="/servicos/gestao-de-trafego/">gestão de tráfego</a>.
+			</p>
+			<WhatsAppCta label="Pedir orçamento de vídeo" variant="primary" />
+			<p class="note">Veja <a href="/servicos/">todos os serviços da Guerova</a>.</p>
+		</div>
+	</section>
+	<FinalCta />
+</Layout>
+
+<style>
+	.page { padding-block: var(--space-16); }
+	.inner { display: grid; justify-items: start; gap: var(--space-5); max-width: 46rem; }
+	h1, h2, p, ul { margin: 0; }
+	.lead, p, li { color: var(--color-text); }
+	ul { display: grid; gap: var(--space-2); padding-left: 1.25rem; }
+	a { font-weight: 600; }
+</style>
