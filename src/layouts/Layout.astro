@@ -5,6 +5,7 @@ import outfitLatin600 from '@fontsource/outfit/files/outfit-latin-600-normal.wof
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SeoMeta from '../components/SeoMeta.astro';
+import EntitySchema from '../components/EntitySchema.astro';
 import WhatsAppCta from '../components/WhatsAppCta.astro';
 
 interface Props {
@@ -70,6 +71,7 @@ const {
 			robots={robots}
 			canonicalPath={canonicalPath}
 		/>
+		<EntitySchema title={title} canonicalPath={canonicalPath} />
 	</head>
 	<body class:list={[standalone && 'layout-standalone']}>
 		<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>

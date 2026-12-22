@@ -51,10 +51,7 @@ const serviceSchema = {
 	name: data.title,
 	description: data.seoDescription,
 	url: new URL(`/servicos/${data.slug}/`, Astro.site).href,
-	provider: {
-		'@type': 'Organization',
-		name: 'Guerova Marketing Digital',
-	},
+	provider: { '@id': 'https://guerova.com.br/#organization' },
 };
 ---
 

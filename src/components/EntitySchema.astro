@@ -1,0 +1,144 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+	title: string;
+	canonicalPath: string;
+}
+
+const { title, canonicalPath } = Astro.props;
+
+const organizationId = 'https://guerova.com.br/#organization';
+
+// Dados confirmados pelo cliente em 22/12/2026. Não adicionar fato operacional
+// (preço, garantia, horário de feriado, rede social) sem confirmação nova.
+const organization = {
+	'@type': 'ProfessionalService',
+	'@id': organizationId,
+	name: 'Guerova',
+	alternateName: 'Guerova Marketing Digital',
+	legalName: site.legalName,
+	taxID: site.cnpj,
+	url: 'https://guerova.com.br/',
+	logo: 'https://guerova.com.br/favicon.svg',
+	image: 'https://guerova.com.br/images/guerova-bg-optimized.webp',
+	telephone: '+55-11-97349-6053',
+	email: site.email,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: 'Rua Abdo Rachid, 160, Sala 04 – Centro',
+		addressLocality: 'Suzano',
+		addressRegion: 'SP',
+		postalCode: '08674-050',
+		addressCountry: 'BR',
+	},
+	openingHoursSpecification: [
+		{
+			'@type': 'OpeningHoursSpecification',
+			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+			opens: '09:00',
+			closes: '12:00',
+		},
+		{
+			'@type': 'OpeningHoursSpecification',
+			dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+			opens: '13:00',
+			closes: '18:00',
+		},
+	],
+	areaServed: [
+		...site.cities.map((city) => ({ '@type': 'City', name: city })),
+		{ '@type': 'Country', name: 'Brasil' },
+	],
+	founder: {
+		'@type': 'Person',
+		name: 'Eron Soares',
+	},
+	// Nota pública do Perfil da Empresa no Google, confirmada e autorizada
+	// pelo cliente em 22/12/2026. Atualizar junto da home quando mudar.
+	aggregateRating: {
+		'@type': 'AggregateRating',
+		ratingValue: '5.0',
+		reviewCount: '74',
+		bestRating: '5',
+	},
+	sameAs: [
+		'https://share.google/lEmiCWlX3zZw3rPhL',
+		...site.social.map((network) => network.href),
+	],
+};
+
+const website = {
+	'@type': 'WebSite',
+	'@id': 'https://guerova.com.br/#website',
+	url: 'https://guerova.com.br/',
+	name: 'Guerova Marketing Digital',
+	inLanguage: 'pt-BR',
+	publisher: { '@id': organizationId },
+};
+
+const segmentLabels: Record<string, string> = {
+	servicos: 'Serviços',
+	cases: 'Cases',
+	blog: 'Blog',
+	materiais: 'Materiais',
+	contato: 'Contato',
+	cursos: 'Cursos',
+	sobre: 'Sobre',
+	'trabalhe-na-guerova': 'Trabalhe na Guerova',
+	'politica-de-privacidade': 'Política de Privacidade',
+};
+
+function pageLabel(rawTitle: string, segments: string[]): string {
+	if (segments[0] === 'blog' && /^\d+$/.test(segments[1] ?? '')) {
+		return `Página ${segments[1]}`;
+	}
+	return rawTitle
+		.replace(/\s*\|\s*.*$/, '')
+		.replace(/\s*[-–]\s*Guerova.*$/i, '')
+		.trim();
+}
+
+const segments = canonicalPath.split('/').filter(Boolean);
+const showBreadcrumb = segments.length > 0 && canonicalPath !== '/404/';
+
+const breadcrumb = showBreadcrumb
+	? {
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{
+					'@type': 'ListItem',
+					position: 1,
+					name: 'Início',
+					item: 'https://guerova.com.br/',
+				},
+				...(segments.length > 1 && segmentLabels[segments[0]]
+					? [
+							{
+								'@type': 'ListItem',
+								position: 2,
+								name: segmentLabels[segments[0]],
+								item: `https://guerova.com.br/${segments[0]}/`,
+							},
+						]
+					: []),
+				{
+					'@type': 'ListItem',
+					position: segments.length > 1 && segmentLabels[segments[0]] ? 3 : 2,
+					name:
+						segments.length === 1 && segmentLabels[segments[0]]
+							? segmentLabels[segments[0]]
+							: pageLabel(title, segments),
+					item: new URL(canonicalPath, Astro.site).href,
+				},
+			],
+		}
+	: null;
+
+const graph = {
+	'@context': 'https://schema.org',
+	'@graph': [organization, website, ...(breadcrumb ? [breadcrumb] : [])],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
