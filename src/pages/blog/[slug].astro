@@ -36,14 +36,8 @@ const blogSchema = {
 	description: post.data.description,
 	datePublished: post.data.pubDate.toISOString(),
 	url: new URL(`/blog/${post.data.slug}/`, Astro.site).href,
-	author: {
-		'@type': 'Organization',
-		name: 'Guerova Marketing Digital',
-	},
-	publisher: {
-		'@type': 'Organization',
-		name: 'Guerova Marketing Digital',
-	},
+	author: { '@id': 'https://guerova.com.br/#organization' },
+	publisher: { '@id': 'https://guerova.com.br/#organization' },
 };
 ---
 

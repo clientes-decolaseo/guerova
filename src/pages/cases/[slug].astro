@@ -30,14 +30,8 @@ const articleSchema = {
 	name: data.title,
 	description: data.seoDescription,
 	url: new URL(`/cases/${data.slug}/`, Astro.site).href,
-	author: {
-		'@type': 'Organization',
-		name: 'Guerova Marketing Digital',
-	},
-	publisher: {
-		'@type': 'Organization',
-		name: 'Guerova Marketing Digital',
-	},
+	author: { '@id': 'https://guerova.com.br/#organization' },
+	publisher: { '@id': 'https://guerova.com.br/#organization' },
 	about: {
 		'@type': 'Organization',
 		name: data.clientName,

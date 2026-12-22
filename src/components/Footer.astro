@@ -46,6 +46,10 @@ const year = 2026;
 					<a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>
 				</p>
 				<p>Atendimento: {site.hours}</p>
+				<p>
+					E-mail:
+					<a href={`mailto:${site.email}`}>{site.email}</a>
+				</p>
 			</address>
 		</section>
 
@@ -73,14 +77,14 @@ const year = 2026;
 	<div class="site-container cities">
 		<p>
 			<strong>Cidades atendidas:</strong>
-			{site.cities.join(', ')}
+			{site.cities.join(', ')} e atendimento remoto em todo o Brasil
 		</p>
 	</div>
 
 	<div class="legal-bar">
 		<div class="site-container legal">
 			<p>
-				Copyright© {year} Guerova Marketing Digital, All rights reserved. CNPJ: {site.cnpj}.
+				Copyright© {year} {site.legalName} (Guerova Marketing Digital). CNPJ: {site.cnpj}.
 				<a href="/politica-de-privacidade/">Política de Privacidade</a>
 			</p>
 		</div>
